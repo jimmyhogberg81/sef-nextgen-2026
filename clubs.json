@@ -1,1 +1,934 @@
 
+[
+  {
+    "id": "aik",
+    "name": "AIK",
+    "league": "Allsvenskan",
+    "stars": 6,
+    "group": 1,
+    "responsible": { "name": "Peter Wennberg", "role": "Teknisk chef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 18,
+    "elitePlayersTotal": 71,
+    "elitePlayersOwn": 9,
+    "categories": {
+      "klubben": 100,
+      "personal": 85,
+      "faciliteter": 89,
+      "spelarutbildningsplan": 100,
+      "tavlingsmiljo": 83,
+      "traningsmiljo": 95,
+      "samarbete": 81,
+      "spelarlogistik": 97,
+      "spelarensVardag": 92
+    },
+    "area10": {
+      "points2026": 1654,
+      "diffVs2025": -34,
+      "distribution": { "own": 360, "otherSef": 306, "ettan": 207, "abroad": 781 },
+      "history": { "2022": 1431, "2023": 1793, "2024": 1429, "2025": 1688, "2026": 1654 }
+    },
+    "comment": "SEF:s certifiering av spelarutbildningen saknar motstycke inom svensk elitfotboll i fråga om legitimitet och förtroendekapital."
+  },
+  {
+    "id": "bk-hacken",
+    "name": "BK Häcken",
+    "league": "Allsvenskan",
+    "stars": 4,
+    "group": 2,
+    "responsible": { "name": "Anders Wahrnberg", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 17,
+    "elitePlayersTotal": 45,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 70,
+      "personal": 50,
+      "faciliteter": 76,
+      "spelarutbildningsplan": 74,
+      "tavlingsmiljo": 77,
+      "traningsmiljo": 72,
+      "samarbete": 53,
+      "spelarlogistik": 67,
+      "spelarensVardag": 80
+    },
+    "area10": {
+      "points2026": 1017,
+      "diffVs2025": -86,
+      "distribution": { "own": 158, "otherSef": 500, "ettan": 265, "abroad": 94 },
+      "history": { "2022": 482, "2023": 886, "2024": 936, "2025": 1103, "2026": 1017 }
+    },
+    "comment": "Certifieringen är ett bra och viktigt verktyg för oss i vår strävan att mäta och fortsätta utveckla verksamheten."
+  },
+  {
+    "id": "degerfors-if",
+    "name": "Degerfors IF",
+    "league": "Allsvenskan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "Elias Levi", "role": "Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Regional", "p16": "Regional" },
+    "fullTimeStaff": 4,
+    "elitePlayersTotal": 11,
+    "elitePlayersOwn": 1,
+    "categories": {
+      "klubben": 79,
+      "personal": 44,
+      "faciliteter": 59,
+      "spelarutbildningsplan": 60,
+      "tavlingsmiljo": 60,
+      "traningsmiljo": 75,
+      "samarbete": 66,
+      "spelarlogistik": 81,
+      "spelarensVardag": 79
+    },
+    "area10": {
+      "points2026": 131,
+      "diffVs2025": 28,
+      "distribution": { "own": 7, "otherSef": 22, "ettan": 70, "abroad": 32 },
+      "history": { "2022": 92, "2023": 117, "2024": 86, "2025": 103, "2026": 131 }
+    },
+    "comment": "Certifieringen är ett bra verktyg för spelarutbildningen och ungdomsverksamheten att kunna se sin utveckling över tid."
+  },
+  {
+    "id": "djurgardens-if",
+    "name": "Djurgårdens IF",
+    "league": "Allsvenskan",
+    "stars": 5,
+    "group": 1,
+    "responsible": { "name": "Joel Riddez", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 13,
+    "elitePlayersTotal": 64,
+    "elitePlayersOwn": 1,
+    "categories": {
+      "klubben": 87,
+      "personal": 65,
+      "faciliteter": 85,
+      "spelarutbildningsplan": 85,
+      "tavlingsmiljo": 94,
+      "traningsmiljo": 93,
+      "samarbete": 68,
+      "spelarlogistik": 89,
+      "spelarensVardag": 91
+    },
+    "area10": {
+      "points2026": 727,
+      "diffVs2025": 126,
+      "distribution": { "own": 14, "otherSef": 421, "ettan": 202, "abroad": 90 },
+      "history": { "2022": 396, "2023": 310, "2024": 382, "2025": 601, "2026": 727 }
+    },
+    "comment": "Certifieringen är en del av vår utvärdering varje år och ett bra stöd för att göra verksamheten ännu bättre."
+  },
+  {
+    "id": "falkenbergs-ff",
+    "name": "Falkenbergs FF",
+    "league": "Superettan",
+    "stars": 2,
+    "group": 3,
+    "responsible": { "name": "Joel Nilsson", "role": "Akademichef" },
+    "series": { "p19": "Regional", "p17": "Regional", "p16": "Regional" },
+    "fullTimeStaff": 4,
+    "elitePlayersTotal": 3,
+    "elitePlayersOwn": 1,
+    "categories": {
+      "klubben": 88,
+      "personal": 29,
+      "faciliteter": 49,
+      "spelarutbildningsplan": 52,
+      "tavlingsmiljo": 59,
+      "traningsmiljo": 58,
+      "samarbete": 35,
+      "spelarlogistik": 80,
+      "spelarensVardag": 29
+    },
+    "area10": {
+      "points2026": 68,
+      "diffVs2025": -26,
+      "distribution": { "own": 25, "otherSef": 29, "ettan": 14, "abroad": 0 },
+      "history": { "2022": 304, "2023": 169, "2024": 193, "2025": 94, "2026": 68 }
+    },
+    "comment": "Certifieringen är ett bra stöd för vår förening för att skapa en bra grund och struktur i spelarutbildningen."
+  },
+  {
+    "id": "gais",
+    "name": "GAIS",
+    "league": "Allsvenskan",
+    "stars": 2,
+    "group": 3,
+    "responsible": { "name": "Erik Rydén", "role": "Tf. Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Regional", "p16": "Allsvenskan" },
+    "fullTimeStaff": 4.5,
+    "elitePlayersTotal": 16,
+    "elitePlayersOwn": 5,
+    "categories": {
+      "klubben": 36,
+      "personal": 31,
+      "faciliteter": 65,
+      "spelarutbildningsplan": 42,
+      "tavlingsmiljo": 67,
+      "traningsmiljo": 46,
+      "samarbete": 46,
+      "spelarlogistik": 42,
+      "spelarensVardag": 55
+    },
+    "area10": {
+      "points2026": 258,
+      "diffVs2025": 51,
+      "distribution": { "own": 152, "otherSef": 54, "ettan": 41, "abroad": 11 },
+      "history": { "2022": 158, "2023": 180, "2024": 225, "2025": 207, "2026": 258 }
+    },
+    "comment": "Vi har tagit steg i område 10 när det gäller att få ut fler seniorspelare i elitmiljö som är resultatet av ett hårt arbete."
+  },
+  {
+    "id": "gif-sundsvall",
+    "name": "GIF Sundsvall",
+    "league": "Superettan",
+    "stars": 2,
+    "group": 3,
+    "responsible": { "name": "Johanna Fjäll Vedin", "role": "Tf. Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Allsvenskan", "p16": "Regional" },
+    "fullTimeStaff": 6.5,
+    "elitePlayersTotal": 17,
+    "elitePlayersOwn": 10,
+    "categories": {
+      "klubben": 88,
+      "personal": 53,
+      "faciliteter": 66,
+      "spelarutbildningsplan": 53,
+      "tavlingsmiljo": 52,
+      "traningsmiljo": 52,
+      "samarbete": 63,
+      "spelarlogistik": 75,
+      "spelarensVardag": 62
+    },
+    "area10": {
+      "points2026": 230,
+      "diffVs2025": -6,
+      "distribution": { "own": 162, "otherSef": 29, "ettan": 39, "abroad": 0 },
+      "history": { "2022": 329, "2023": 396, "2024": 236, "2025": 236, "2026": 230 }
+    },
+    "comment": "Certifieringen hjälper oss att höja kvaliteten på det vi redan gör bra men också vad vi vill utveckla vidare."
+  },
+  {
+    "id": "halmstads-bk",
+    "name": "Halmstads BK",
+    "league": "Allsvenskan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "Robert Nordström", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 6,
+    "elitePlayersTotal": 32,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 45,
+      "personal": 38,
+      "faciliteter": 51,
+      "spelarutbildningsplan": 60,
+      "tavlingsmiljo": 85,
+      "traningsmiljo": 55,
+      "samarbete": 47,
+      "spelarlogistik": 76,
+      "spelarensVardag": 53
+    },
+    "area10": {
+      "points2026": 599,
+      "diffVs2025": 10,
+      "distribution": { "own": 101, "otherSef": 112, "ettan": 257, "abroad": 129 },
+      "history": { "2022": 880, "2023": 986, "2024": 596, "2025": 589, "2026": 599 }
+    },
+    "comment": "Vi i HBK ser Certifieringen som ett positivt hjälpverktyg som får oss att varje år ta steg framåt."
+  },
+  {
+    "id": "hammarby-if",
+    "name": "Hammarby IF",
+    "league": "Allsvenskan",
+    "stars": 6,
+    "group": 1,
+    "responsible": { "name": "Jocke Rydberg", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 19.5,
+    "elitePlayersTotal": 78,
+    "elitePlayersOwn": 2,
+    "categories": {
+      "klubben": 100,
+      "personal": 80,
+      "faciliteter": 79,
+      "spelarutbildningsplan": 90,
+      "tavlingsmiljo": 83,
+      "traningsmiljo": 96,
+      "samarbete": 49,
+      "spelarlogistik": 100,
+      "spelarensVardag": 95
+    },
+    "area10": {
+      "points2026": 1469,
+      "diffVs2025": -128,
+      "distribution": { "own": 123, "otherSef": 421, "ettan": 234, "abroad": 691 },
+      "history": { "2022": 727, "2023": 990, "2024": 1314, "2025": 1597, "2026": 1469 }
+    },
+    "comment": "SEF läser det vi skrivit och kommer sen och kollar på det vi gör. På det sättet blir vi lite bättre från år till år."
+  },
+  {
+    "id": "helsingborgs-if",
+    "name": "Helsingborgs IF",
+    "league": "Superettan",
+    "stars": 4,
+    "group": 2,
+    "responsible": { "name": "Martin Biärsjö", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 5,
+    "elitePlayersTotal": 35,
+    "elitePlayersOwn": 9,
+    "categories": {
+      "klubben": 91,
+      "personal": 49,
+      "faciliteter": 80,
+      "spelarutbildningsplan": 87,
+      "tavlingsmiljo": 91,
+      "traningsmiljo": 78,
+      "samarbete": 74,
+      "spelarlogistik": 87,
+      "spelarensVardag": 84
+    },
+    "area10": {
+      "points2026": 918,
+      "diffVs2025": 23,
+      "distribution": { "own": 245, "otherSef": 216, "ettan": 151, "abroad": 306 },
+      "history": { "2022": 869, "2023": 920, "2024": 976, "2025": 895, "2026": 918 }
+    },
+    "comment": "Certifieringsarbetet är ett bra verktyg för oss att utvärdera och utveckla vårt arbete."
+  },
+  {
+    "id": "if-brommapojkarna",
+    "name": "IF Brommapojkarna",
+    "league": "Allsvenskan",
+    "stars": 6,
+    "group": 1,
+    "responsible": { "name": "Erik Nathorst Windahl", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 13,
+    "elitePlayersTotal": 71,
+    "elitePlayersOwn": 8,
+    "categories": {
+      "klubben": 100,
+      "personal": 66,
+      "faciliteter": 85,
+      "spelarutbildningsplan": 74,
+      "tavlingsmiljo": 92,
+      "traningsmiljo": 81,
+      "samarbete": 50,
+      "spelarlogistik": 94,
+      "spelarensVardag": 87
+    },
+    "area10": {
+      "points2026": 2174,
+      "diffVs2025": -121,
+      "distribution": { "own": 345, "otherSef": 634, "ettan": 223, "abroad": 972 },
+      "history": { "2022": 1580, "2023": 1476, "2024": 1775, "2025": 2295, "2026": 2174 }
+    },
+    "comment": "Certifieringen fortsätter utvecklas, och vi parallellt med den. Vi använder den som ett av flera verktyg."
+  },
+  {
+    "id": "if-elfsborg",
+    "name": "IF Elfsborg",
+    "league": "Allsvenskan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "Tobias Edenvik", "role": "Sportchef ungdom" },
+    "series": { "p19": "Superettan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 8,
+    "elitePlayersTotal": 18,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 74,
+      "personal": 54,
+      "faciliteter": 88,
+      "spelarutbildningsplan": 59,
+      "tavlingsmiljo": 70,
+      "traningsmiljo": 57,
+      "samarbete": 60,
+      "spelarlogistik": 77,
+      "spelarensVardag": 65
+    },
+    "area10": {
+      "points2026": 558,
+      "diffVs2025": 4,
+      "distribution": { "own": 65, "otherSef": 101, "ettan": 54, "abroad": 338 },
+      "history": { "2022": 502, "2023": 457, "2024": 542, "2025": 554, "2026": 558 }
+    },
+    "comment": "Struktur, strategi och hur vi kan utvecklas."
+  },
+  {
+    "id": "ifk-goteborg",
+    "name": "IFK Göteborg",
+    "league": "Allsvenskan",
+    "stars": 5,
+    "group": 1,
+    "responsible": { "name": "Jonas Olsson", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 10.5,
+    "elitePlayersTotal": 47,
+    "elitePlayersOwn": 6,
+    "categories": {
+      "klubben": 93,
+      "personal": 58,
+      "faciliteter": 85,
+      "spelarutbildningsplan": 82,
+      "tavlingsmiljo": 91,
+      "traningsmiljo": 75,
+      "samarbete": 77,
+      "spelarlogistik": 84,
+      "spelarensVardag": 77
+    },
+    "area10": {
+      "points2026": 963,
+      "diffVs2025": 149,
+      "distribution": { "own": 173, "otherSef": 410, "ettan": 160, "abroad": 220 },
+      "history": { "2022": 770, "2023": 974, "2024": 875, "2025": 814, "2026": 963 }
+    },
+    "comment": "Genom nätverket kring SEF:s certifiering får vi möjlighet att besöka andra klubbar och inspireras av deras arbetssätt."
+  },
+  {
+    "id": "ifk-norrkoping",
+    "name": "IFK Norrköping",
+    "league": "Superettan",
+    "stars": 5,
+    "group": 1,
+    "responsible": { "name": "Daniel Lindahl", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 10,
+    "elitePlayersTotal": 30,
+    "elitePlayersOwn": 7,
+    "categories": {
+      "klubben": 100,
+      "personal": 69,
+      "faciliteter": 95,
+      "spelarutbildningsplan": 96,
+      "tavlingsmiljo": 86,
+      "traningsmiljo": 93,
+      "samarbete": 66,
+      "spelarlogistik": 91,
+      "spelarensVardag": 91
+    },
+    "area10": {
+      "points2026": 623,
+      "diffVs2025": 25,
+      "distribution": { "own": 249, "otherSef": 125, "ettan": 112, "abroad": 137 },
+      "history": { "2022": 569, "2023": 643, "2024": 457, "2025": 598, "2026": 623 }
+    },
+    "comment": "Certifieringen sätter ramar för oss klubbar att genomföra ett systematiskt arbete från de yngsta åldrarna in i styrelserummet."
+  },
+  {
+    "id": "ifk-varnamo",
+    "name": "IFK Värnamo",
+    "league": "Superettan",
+    "stars": 1,
+    "group": 4,
+    "responsible": { "name": "Igor Krulj", "role": "Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Regional", "p16": "Ej anmäld" },
+    "fullTimeStaff": 3.5,
+    "elitePlayersTotal": 8,
+    "elitePlayersOwn": 4,
+    "categories": {
+      "klubben": 47,
+      "personal": 22,
+      "faciliteter": 50,
+      "spelarutbildningsplan": 41,
+      "tavlingsmiljo": 45,
+      "traningsmiljo": 34,
+      "samarbete": 34,
+      "spelarlogistik": 47,
+      "spelarensVardag": 19
+    },
+    "area10": {
+      "points2026": 164,
+      "diffVs2025": -45,
+      "distribution": { "own": 87, "otherSef": 14, "ettan": 0, "abroad": 63 },
+      "history": { "2022": 162, "2023": 140, "2024": 252, "2025": 209, "2026": 164 }
+    },
+    "comment": "Certifieringen är ett viktigt verktyg i vårt arbete med att långsiktigt utveckla och kvalitetssäkra spelarutbildningen."
+  },
+  {
+    "id": "ik-brage",
+    "name": "IK Brage",
+    "league": "Superettan",
+    "stars": 2,
+    "group": 3,
+    "responsible": { "name": "Robin Laszlo", "role": "Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Regional", "p16": "Regional" },
+    "fullTimeStaff": 3,
+    "elitePlayersTotal": 0,
+    "elitePlayersOwn": 0,
+    "categories": {
+      "klubben": 73,
+      "personal": 38,
+      "faciliteter": 70,
+      "spelarutbildningsplan": 56,
+      "tavlingsmiljo": 50,
+      "traningsmiljo": 53,
+      "samarbete": 39,
+      "spelarlogistik": 69,
+      "spelarensVardag": 52
+    },
+    "area10": {
+      "points2026": 0,
+      "diffVs2025": -18,
+      "distribution": { "own": 0, "otherSef": 0, "ettan": 0, "abroad": 0 },
+      "history": { "2022": 28, "2023": 38, "2024": 27, "2025": 18, "2026": 0 }
+    },
+    "comment": "Certifieringen hjälper oss att identifiera såväl styrkor som utvecklingsområden och ger vägledning i prioriteringar."
+  },
+  {
+    "id": "ik-oddevold",
+    "name": "IK Oddevold",
+    "league": "Superettan",
+    "stars": 1,
+    "group": 4,
+    "responsible": { "name": "Stratos Kenstanlis", "role": "Akademi- och utvecklingschef" },
+    "series": { "p19": "Regional", "p17": "Regional", "p16": "Regional" },
+    "fullTimeStaff": 1,
+    "elitePlayersTotal": 2,
+    "elitePlayersOwn": 0,
+    "categories": {
+      "klubben": 65,
+      "personal": 19,
+      "faciliteter": 48,
+      "spelarutbildningsplan": 31,
+      "tavlingsmiljo": 45,
+      "traningsmiljo": 24,
+      "samarbete": 30,
+      "spelarlogistik": 50,
+      "spelarensVardag": 19
+    },
+    "area10": {
+      "points2026": 162,
+      "diffVs2025": 68,
+      "distribution": { "own": 0, "otherSef": 0, "ettan": 0, "abroad": 162 },
+      "history": { "2022": 0, "2023": 0, "2024": 0, "2025": 94, "2026": 162 }
+    },
+    "comment": "Certifieringen har hjälpt oss att förbättra vår verksamhet för spelare och ledare."
+  },
+  {
+    "id": "ik-sirius",
+    "name": "IK Sirius",
+    "league": "Allsvenskan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "Oscar Zettergren", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 13.5,
+    "elitePlayersTotal": 17,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 59,
+      "personal": 52,
+      "faciliteter": 72,
+      "spelarutbildningsplan": 50,
+      "tavlingsmiljo": 76,
+      "traningsmiljo": 73,
+      "samarbete": 57,
+      "spelarlogistik": 73,
+      "spelarensVardag": 75
+    },
+    "area10": {
+      "points2026": 383,
+      "diffVs2025": -153,
+      "distribution": { "own": 108, "otherSef": 148, "ettan": 62, "abroad": 65 },
+      "history": { "2022": 302, "2023": 344, "2024": 392, "2025": 536, "2026": 383 }
+    },
+    "comment": "Certifieringen fortsätter hjälpa klubbarna att peka ut områden att utveckla."
+  },
+  {
+    "id": "kalmar-ff",
+    "name": "Kalmar FF",
+    "league": "Allsvenskan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "Sebastian Hultman", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Regional" },
+    "fullTimeStaff": 8,
+    "elitePlayersTotal": 17,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 76,
+      "personal": 37,
+      "faciliteter": 72,
+      "spelarutbildningsplan": 59,
+      "tavlingsmiljo": 71,
+      "traningsmiljo": 52,
+      "samarbete": 65,
+      "spelarlogistik": 72,
+      "spelarensVardag": 53
+    },
+    "area10": {
+      "points2026": 518,
+      "diffVs2025": 0,
+      "distribution": { "own": 101, "otherSef": 259, "ettan": 50, "abroad": 108 },
+      "history": { "2022": 551, "2023": 491, "2024": 382, "2025": 518, "2026": 518 }
+    },
+    "comment": "Certifieringen är en god kompass för oss i Kalmar FF för att prioritera fokusområden."
+  },
+  {
+    "id": "landskrona-bois",
+    "name": "Landskrona BoIS",
+    "league": "Superettan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "Kalle Willstrand", "role": "Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 3.5,
+    "elitePlayersTotal": 12,
+    "elitePlayersOwn": 4,
+    "categories": {
+      "klubben": 85,
+      "personal": 39,
+      "faciliteter": 76,
+      "spelarutbildningsplan": 64,
+      "tavlingsmiljo": 78,
+      "traningsmiljo": 79,
+      "samarbete": 38,
+      "spelarlogistik": 72,
+      "spelarensVardag": 63
+    },
+    "area10": {
+      "points2026": 365,
+      "diffVs2025": -31,
+      "distribution": { "own": 58, "otherSef": 0, "ettan": 48, "abroad": 259 },
+      "history": { "2022": 347, "2023": 338, "2024": 398, "2025": 396, "2026": 365 }
+    },
+    "comment": "Certifieringen ger oss en tydlig struktur och möjlighet att utvärdera vårt arbete utifrån ett helhetsperspektiv."
+  },
+  {
+    "id": "ljungskile-sk",
+    "name": "Ljungskile SK",
+    "league": "Superettan",
+    "stars": 1,
+    "group": 4,
+    "responsible": { "name": "Henrik Fridolfsson", "role": "Akademi- och utvecklingschef" },
+    "series": { "p19": "Regional", "p17": "Regional", "p16": "Ej anmäld" },
+    "fullTimeStaff": 1,
+    "elitePlayersTotal": 1,
+    "elitePlayersOwn": 1,
+    "categories": {
+      "klubben": 78,
+      "personal": 26,
+      "faciliteter": 45,
+      "spelarutbildningsplan": 44,
+      "tavlingsmiljo": 27,
+      "traningsmiljo": 49,
+      "samarbete": 5,
+      "spelarlogistik": 55,
+      "spelarensVardag": 33
+    },
+    "area10": {
+      "points2026": 29,
+      "diffVs2025": null,
+      "isNew2026": true,
+      "distribution": { "own": 29, "otherSef": 0, "ettan": 0, "abroad": 0 },
+      "history": { "2022": null, "2023": null, "2024": null, "2025": null, "2026": 29 }
+    },
+    "comment": "Certifieringen har gett oss ett jättebra verktyg för att analysera vår egna verksamhet."
+  },
+  {
+    "id": "malmo-ff",
+    "name": "Malmö FF",
+    "league": "Allsvenskan",
+    "stars": 7,
+    "group": 1,
+    "responsible": { "name": "Per Ågren", "role": "Sportchef ungdom" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 22.5,
+    "elitePlayersTotal": 64,
+    "elitePlayersOwn": 8,
+    "categories": {
+      "klubben": 100,
+      "personal": 76,
+      "faciliteter": 83,
+      "spelarutbildningsplan": 86,
+      "tavlingsmiljo": 98,
+      "traningsmiljo": 97,
+      "samarbete": 92,
+      "spelarlogistik": 94,
+      "spelarensVardag": 81
+    },
+    "area10": {
+      "points2026": 2295,
+      "diffVs2025": 50,
+      "distribution": { "own": 457, "otherSef": 623, "ettan": 196, "abroad": 1019 },
+      "history": { "2022": 1987, "2023": 1982, "2024": 2108, "2025": 2245, "2026": 2295 }
+    },
+    "comment": "Certifieringen har blivit ett viktigt verktyg för vår organisation när det kommer till bekräftelse på vad vi gör bra och kunskap om vad vi kan göra bättre."
+  },
+  {
+    "id": "mjallby-aif",
+    "name": "Mjällby AIF",
+    "league": "Allsvenskan",
+    "stars": 4,
+    "group": 2,
+    "responsible": { "name": "Patrik Rosengren", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 11,
+    "elitePlayersTotal": 19,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 98,
+      "personal": 56,
+      "faciliteter": 69,
+      "spelarutbildningsplan": 52,
+      "tavlingsmiljo": 76,
+      "traningsmiljo": 72,
+      "samarbete": 78,
+      "spelarlogistik": 92,
+      "spelarensVardag": 81
+    },
+    "area10": {
+      "points2026": 450,
+      "diffVs2025": 148,
+      "distribution": { "own": 166, "otherSef": 155, "ettan": 75, "abroad": 54 },
+      "history": { "2022": 158, "2023": 283, "2024": 221, "2025": 302, "2026": 450 }
+    },
+    "comment": "Att varje år få externa ögon som utvärderar våra processer hjälper oss att ta kliv år för år."
+  },
+  {
+    "id": "norrby-if",
+    "name": "Norrby IF",
+    "league": "Superettan",
+    "stars": 1,
+    "group": 4,
+    "responsible": { "name": "Niklas Klingberg", "role": "Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Regional", "p16": "Regional" },
+    "fullTimeStaff": 1,
+    "elitePlayersTotal": 5,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 90,
+      "personal": 19,
+      "faciliteter": 54,
+      "spelarutbildningsplan": 34,
+      "tavlingsmiljo": 50,
+      "traningsmiljo": 30,
+      "samarbete": 13,
+      "spelarlogistik": 46,
+      "spelarensVardag": 26
+    },
+    "area10": {
+      "points2026": 119,
+      "diffVs2025": 42,
+      "distribution": { "own": 51, "otherSef": 36, "ettan": 0, "abroad": 32 },
+      "history": { "2022": 108, "2023": 79, "2024": 67, "2025": 77, "2026": 119 }
+    },
+    "comment": "Certifieringen hjälper oss att säkerställa och dokumentera att vi gör rätt saker."
+  },
+  {
+    "id": "sandvikens-if",
+    "name": "Sandvikens IF",
+    "league": "Superettan",
+    "stars": 1,
+    "group": 4,
+    "responsible": { "name": "Pär Nordström", "role": "Akademi- och utvecklingschef" },
+    "series": { "p19": "Regional", "p17": "Regional", "p16": "Regional" },
+    "fullTimeStaff": 1.5,
+    "elitePlayersTotal": 2,
+    "elitePlayersOwn": 0,
+    "categories": {
+      "klubben": 74,
+      "personal": 37,
+      "faciliteter": 65,
+      "spelarutbildningsplan": 60,
+      "tavlingsmiljo": 31,
+      "traningsmiljo": 58,
+      "samarbete": 0,
+      "spelarlogistik": 74,
+      "spelarensVardag": 54
+    },
+    "area10": {
+      "points2026": 43,
+      "diffVs2025": 0,
+      "distribution": { "own": 43, "otherSef": 0, "ettan": 0, "abroad": 0 },
+      "history": { "2022": 0, "2023": 0, "2024": 29, "2025": 43, "2026": 43 }
+    },
+    "comment": "Certifieringen är för oss en riktlinje i vad vi ska förbättra och utveckla för att hela tiden ta ytterligare steg."
+  },
+  {
+    "id": "varbergs-bois",
+    "name": "Varbergs BoIS",
+    "league": "Superettan",
+    "stars": 2,
+    "group": 3,
+    "responsible": { "name": "Martin Skogman", "role": "Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Allsvenskan", "p16": "Regional" },
+    "fullTimeStaff": 2,
+    "elitePlayersTotal": 14,
+    "elitePlayersOwn": 4,
+    "categories": {
+      "klubben": 91,
+      "personal": 33,
+      "faciliteter": 49,
+      "spelarutbildningsplan": 50,
+      "tavlingsmiljo": 63,
+      "traningsmiljo": 45,
+      "samarbete": 36,
+      "spelarlogistik": 77,
+      "spelarensVardag": 49
+    },
+    "area10": {
+      "points2026": 189,
+      "diffVs2025": 20,
+      "distribution": { "own": 83, "otherSef": 36, "ettan": 70, "abroad": 0 },
+      "history": { "2022": 135, "2023": 101, "2024": 146, "2025": 169, "2026": 189 }
+    },
+    "comment": "Certifieringen hjälper oss som klubb att se vad vi gör bra men också vad vi saknar i vår spelarutbildning."
+  },
+  {
+    "id": "vasteras-sk",
+    "name": "Västerås SK",
+    "league": "Allsvenskan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "James Vaughan", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Regional" },
+    "fullTimeStaff": 6,
+    "elitePlayersTotal": 17,
+    "elitePlayersOwn": 0,
+    "categories": {
+      "klubben": 86,
+      "personal": 46,
+      "faciliteter": 70,
+      "spelarutbildningsplan": 59,
+      "tavlingsmiljo": 65,
+      "traningsmiljo": 73,
+      "samarbete": 61,
+      "spelarlogistik": 89,
+      "spelarensVardag": 50
+    },
+    "area10": {
+      "points2026": 288,
+      "diffVs2025": 65,
+      "distribution": { "own": 0, "otherSef": 155, "ettan": 72, "abroad": 61 },
+      "history": { "2022": 121, "2023": 158, "2024": 67, "2025": 223, "2026": 288 }
+    },
+    "comment": null
+  },
+  {
+    "id": "orebro-sk",
+    "name": "Örebro SK",
+    "league": "Superettan",
+    "stars": 2,
+    "group": 3,
+    "responsible": { "name": "Samuel Wowoah", "role": "Akademichef" },
+    "series": { "p19": "Allsvenskan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 3.5,
+    "elitePlayersTotal": 21,
+    "elitePlayersOwn": 6,
+    "categories": {
+      "klubben": 66,
+      "personal": 30,
+      "faciliteter": 62,
+      "spelarutbildningsplan": 47,
+      "tavlingsmiljo": 64,
+      "traningsmiljo": 48,
+      "samarbete": 55,
+      "spelarlogistik": 61,
+      "spelarensVardag": 59
+    },
+    "area10": {
+      "points2026": 403,
+      "diffVs2025": -83,
+      "distribution": { "own": 126, "otherSef": 115, "ettan": 67, "abroad": 95 },
+      "history": { "2022": 265, "2023": 369, "2024": 247, "2025": 486, "2026": 403 }
+    },
+    "comment": "Certifieringen är ett mycket värdefullt verktyg för att kvalitetssäkra och vidareutveckla vår verksamhet."
+  },
+  {
+    "id": "orgryte-is",
+    "name": "Örgryte IS",
+    "league": "Allsvenskan",
+    "stars": 2,
+    "group": 3,
+    "responsible": { "name": "Jörgen Lennartsson", "role": "Akademi- och utvecklingschef" },
+    "series": { "p19": "Superettan", "p17": "Allsvenskan", "p16": "Allsvenskan" },
+    "fullTimeStaff": 5,
+    "elitePlayersTotal": 10,
+    "elitePlayersOwn": 2,
+    "categories": {
+      "klubben": 42,
+      "personal": 41,
+      "faciliteter": 62,
+      "spelarutbildningsplan": 44,
+      "tavlingsmiljo": 80,
+      "traningsmiljo": 61,
+      "samarbete": 48,
+      "spelarlogistik": 65,
+      "spelarensVardag": 48
+    },
+    "area10": {
+      "points2026": 101,
+      "diffVs2025": -52,
+      "distribution": { "own": 50, "otherSef": 11, "ettan": 40, "abroad": 0 },
+      "history": { "2022": 223, "2023": 225, "2024": 112, "2025": 153, "2026": 101 }
+    },
+    "comment": null
+  },
+  {
+    "id": "osters-if",
+    "name": "Östers IF",
+    "league": "Superettan",
+    "stars": 3,
+    "group": 2,
+    "responsible": { "name": "Christian Järdler", "role": "Akademichef" },
+    "series": { "p19": "Superettan", "p17": "Regional", "p16": "Allsvenskan" },
+    "fullTimeStaff": 3,
+    "elitePlayersTotal": 11,
+    "elitePlayersOwn": 3,
+    "categories": {
+      "klubben": 89,
+      "personal": 42,
+      "faciliteter": 65,
+      "spelarutbildningsplan": 67,
+      "tavlingsmiljo": 65,
+      "traningsmiljo": 59,
+      "samarbete": 74,
+      "spelarlogistik": 83,
+      "spelarensVardag": 70
+    },
+    "area10": {
+      "points2026": 261,
+      "diffVs2025": 45,
+      "distribution": { "own": 69, "otherSef": 86, "ettan": 52, "abroad": 54 },
+      "history": { "2022": 185, "2023": 142, "2024": 177, "2025": 216, "2026": 261 }
+    },
+    "comment": "Certifieringen fungerar som inspiration och stöd i vår utveckling och är viktig i argumentationen med styrelsen."
+  },
+  {
+    "id": "ostersunds-fk",
+    "name": "Östersunds FK",
+    "league": "Superettan",
+    "stars": 1,
+    "group": 4,
+    "responsible": { "name": "Jörgen Zetterström", "role": "Akademichef" },
+    "series": { "p19": "Regional", "p17": "Regional", "p16": "Regional" },
+    "fullTimeStaff": 2.5,
+    "elitePlayersTotal": 1,
+    "elitePlayersOwn": 0,
+    "categories": {
+      "klubben": 35,
+      "personal": 21,
+      "faciliteter": 54,
+      "spelarutbildningsplan": 33,
+      "tavlingsmiljo": 33,
+      "traningsmiljo": 29,
+      "samarbete": 28,
+      "spelarlogistik": 60,
+      "spelarensVardag": 23
+    },
+    "area10": {
+      "points2026": 18,
+      "diffVs2025": 4,
+      "distribution": { "own": 18, "otherSef": 0, "ettan": 0, "abroad": 0 },
+      "history": { "2022": 18, "2023": 0, "2024": 23, "2025": 14, "2026": 18 }
+    },
+    "comment": null
+  }
+]
