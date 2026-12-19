@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="sv" data-theme="ljus">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEF NextGen Analysplattform – Certifiering 2026 (Prototyp)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sef: {
+              red: "#E94B4F",
+              redDark: "#D43A3E",
+              navy: "#0C1F45",
+              ice: "#9AD3E2",
+              silver: "#A5AEB6"
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root, [data-theme="ljus"] {
+      --brand-red: #E94B4F;
+      --bg-app: #F5F6F8;
+      --bg-card: #FFFFFF;
+      --bg-muted: #EEF1F6;
+      --bg-header: #FFFFFF;
+      --border-theme: #DCE2EC;
+      --text-primary: #0C1F45;
+      --text-secondary: #52627E;
+      --banner-bg: #FFF8E6;
+      --banner-border: #F5DF9F;
+      --banner-text: #7A4B06;
+    }
+    [data-theme="mork"] {
+      --brand-red: #E94B4F;
+      --bg-app: #0B0F17;
+      --bg-card: #141A26;
+      --bg-muted: #1C2434;
+      --bg-header: #111622;
+      --border-theme: #273247;
+      --text-primary: #F8FAFC;
+      --text-secondary: #9AA8C2;
+      --banner-bg: #1F190D;
+      --banner-border: #4A3818;
+      --banner-text: #FCD34D;
+    }
+    [data-theme="bla"] {
+      --brand-red: #E94B4F;
+      --bg-app: #081633;
+      --bg-card: #0F234C;
+      --bg-muted: #163063;
+      --bg-header: #0C1F45;
+      --border-theme: #224280;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B6CCE8;
+      --banner-bg: #12264F;
+      --banner-border: #2B4B8C;
+      --banner-text: #9AD3E2;
+    }
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .t-card { background-color: var(--bg-card); border-color: var(--border-theme); }
+    .t-muted { background-color: var(--bg-muted); border-color: var(--border-theme); }
+    .t-header { background-color: var(--bg-header); border-color: var(--border-theme); }
+    .t-border { border-color: var(--border-theme); }
+    .t-primary { color: var(--text-primary); }
+    .t-secondary { color: var(--text-secondary); }
+    .t-banner { background-color: var(--banner-bg); border-color: var(--banner-border); color: var(--banner-text); }
+    input[type="range"] { accent-color: #E94B4F; }
+    select, input[type="text"] {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-theme);
+    }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 shadow-md no-print">
+    <div class="t-banner border-b text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2 font-semibold">
+          <span class="inline-block w-2 h-2 rounded-full bg-sef-red"></span>
+          <span>Prototyp – Preliminär data (under granskning)</span>
+          <span id="customDataBadge" class="hidden px-2 py-0.5 rounded-full bg-sef-red text-white text-[11px] font-bold"></span>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="inline-flex items-center rounded-lg p-0.5 t-muted border" role="group" aria-label="Välj tema">
+            <button data-theme-btn="ljus" class="theme-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Ljus</button>
+            <button data-theme-btn="mork" class="theme-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Mörk</button>
+            <button data-theme-btn="bla" class="theme-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">Blå</button>
+          </div>
+          <button id="openDataModalBtn" class="font-semibold t-primary hover:text-sef-red transition">Byt / Hantera JSON</button>
+          <button onclick="window.print()" class="font-medium t-secondary hover:t-primary transition">Skriv ut</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-header border-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3 border-b t-border">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 100 120" class="w-10 h-12 shrink-0" aria-label="SEF NextGen">
+              <path d="M50 4 L92 26 Q96 28 96 34 L96 86 Q96 92 92 94 L50 116 L8 94 Q4 92 4 86 L4 34 Q4 28 8 26 Z" fill="#E94B4F" stroke="#A5AEB6" stroke-width="4"/>
+              <circle cx="50" cy="44" r="24" fill="#0C1F45" stroke="#9AD3E2" stroke-width="4"/>
+              <path d="M39 56 V32 H44 L56 49 V32 H61 V56 H56 L44 39 V56 Z" fill="#FFFFFF"/>
+              <text x="50" y="86" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Inter, sans-serif">SEF NextGen</text>
+              <line x1="28" y1="93" x2="72" y2="93" stroke="#FFFFFF" stroke-width="1.5"/>
+              <text x="50" y="104" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="600" letter-spacing="1">SEDAN 2026</text>
+            </svg>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight t-primary leading-tight">
+                SEF NextGen <span class="text-sef-red">Analysplattform</span>
+              </h1>
+              <p id="clubCountSubtitle" class="text-xs t-secondary">Certifiering 2026 • 31 SEF-certifierade föreningar</p>
+            </div>
+          </div>
+
+          <div class="relative w-full md:w-80" id="clubDropdownContainer">
+            <button id="clubDropdownBtn" type="button" class="w-full flex items-center justify-between gap-2 t-muted border hover:border-sef-red rounded-xl px-3.5 py-2 text-left transition">
+              <div class="min-w-0">
+                <div id="selectedClubMeta" class="text-[10px] uppercase tracking-wider t-secondary font-semibold">Vald förening</div>
+                <div class="flex items-center gap-2 truncate">
+                  <span id="selectedClubName" class="font-bold text-sm t-primary truncate">AIK</span>
+                  <span id="selectedClubStars" class="text-sef-red text-xs font-extrabold shrink-0">6 ★</span>
+                </div>
+              </div>
+              <span class="t-secondary text-xs">▼</span>
+            </button>
+
+            <div id="clubDropdownMenu" class="hidden absolute right-0 mt-2 w-full t-card rounded-xl shadow-2xl border overflow-hidden z-50">
+              <div class="p-2.5 border-b t-muted space-y-2">
+                <input id="clubSearchInput" type="text" placeholder="Sök klubb eller serie..." class="w-full px-3 py-1.5 text-sm border rounded-lg focus:outline-none focus:border-sef-red" />
+                <div class="flex items-center gap-1" id="groupFilterBtns">
+                  <button data-group="all" class="grp-btn flex-1 py-1 rounded-md text-[11px] font-semibold bg-sef-red text-white">Alla</button>
+                  <button data-group="1" class="grp-btn flex-1 py-1 rounded-md text-[11px] font-semibold t-card border t-secondary">Gr 1</button>
+                  <button data-group="2" class="grp-btn flex-1 py-1 rounded-md text-[11px] font-semibold t-card border t-secondary">Gr 2</button>
+                  <button data-group="3" class="grp-btn flex-1 py-1 rounded-md text-[11px] font-semibold t-card border t-secondary">Gr 3</button>
+                  <button data-group="4" class="grp-btn flex-1 py-1 rounded-md text-[11px] font-semibold t-card border t-secondary">Gr 4</button>
+                </div>
+              </div>
+              <div id="clubDropdownList" class="max-h-72 overflow-y-auto divide-y t-border"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1 overflow-x-auto py-2 -mx-1 px-1" id="mainNav">
+          <button data-tab="dashboard" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition">1. Klubböversikt</button>
+          <button data-tab="benchmark" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition">2. Benchmarking</button>
+          <button data-tab="gap" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition">3. Gap-analys</button>
+          <button data-tab="simulator" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition">4. What-If-simulator</button>
+          <button data-tab="action" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition">5. Åtgärdsplan & Manual</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+
+  <footer class="border-t t-card py-4 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs t-secondary">
+      <div>SEF NextGen Analysplattform • <strong class="text-sef-red">Prototyp – Preliminär data (under granskning)</strong></div>
+      <div>Data är helt separerad – byt ut via knappen ”Byt / Hantera JSON” längst upp.</div>
+    </div>
+  </footer>
+
+  <div id="dataModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="t-card rounded-2xl shadow-2xl border max-w-lg w-full overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b t-muted">
+        <div>
+          <h3 class="text-base font-bold t-primary">Hantera & byt ut grunddata (clubs.json)</h3>
+          <p class="text-xs t-secondary">All design, alla grafer och alla medelvärden uppdateras automatiskt.</p>
+        </div>
+        <button id="closeDataModalBtn" class="px-2 py-1 rounded-lg t-secondary hover:text-sef-red font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="p-5 rounded-xl border-2 border-dashed t-muted text-center space-y-2">
+          <div class="text-sm font-bold t-primary">Ladda upp sluttvättad <code class="text-sef-red">clubs.json</code></div>
+          <p class="text-xs t-secondary">Filen valideras och ersätter preliminär data direkt i webbläsaren.</p>
+          <label class="inline-block mt-2 px-4 py-2 rounded-lg bg-sef-red hover:bg-sef-redDark text-white text-xs font-bold cursor-pointer transition">
+            Välj JSON-fil
+            <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <div id="dataModalStatus" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button id="downloadJsonBtn" class="flex-1 px-3.5 py-2.5 rounded-xl border t-muted t-primary hover:border-sef-red text-xs font-semibold transition">
+            Ladda ner nuvarande clubs.json (mall)
+          </button>
+          <button id="resetJsonBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-sef-red/15 text-sef-red text-xs font-bold hover:bg-sef-red/25 transition">
+            Återställ ver 1
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const DEFAULT_CLUBS_DATA = [
+  { id:"aik", name:"AIK", league:"Allsvenskan", stars:6, group:1, responsible:{name:"Peter Wennberg",role:"Teknisk chef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:18, elitePlayersTotal:71, elitePlayersOwn:9, categories:{klubben:100,personal:85,faciliteter:89,spelarutbildningsplan:100,tavlingsmiljo:83,traningsmiljo:95,samarbete:81,spelarlogistik:97,spelarensVardag:92}, area10:{points2026:1654,diffVs2025:-34,distribution:{own:360,otherSef:306,ettan:207,abroad:781},history:{"2022":1431,"2023":1793,"2024":1429,"2025":1688,"2026":1654}}, comment:"SEF:s certifiering av spelarutbildningen saknar motstycke inom svensk elitfotboll i fråga om legitimitet och förtroendekapital." },
+  { id:"bk-hacken", name:"BK Häcken", league:"Allsvenskan", stars:4, group:2, responsible:{name:"Anders Wahrnberg",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:17, elitePlayersTotal:45, elitePlayersOwn:3, categories:{klubben:70,personal:50,faciliteter:76,spelarutbildningsplan:74,tavlingsmiljo:77,traningsmiljo:72,samarbete:53,spelarlogistik:67,spelarensVardag:80}, area10:{points2026:1017,diffVs2025:-86,distribution:{own:158,otherSef:500,ettan:265,abroad:94},history:{"2022":482,"2023":886,"2024":936,"2025":1103,"2026":1017}}, comment:"Certifieringen är ett bra och viktigt verktyg för oss i vår strävan att mäta och fortsätta utveckla verksamheten." },
+  { id:"degerfors-if", name:"Degerfors IF", league:"Allsvenskan", stars:3, group:2, responsible:{name:"Elias Levi",role:"Akademichef"}, series:{p19:"Superettan",p17:"Regional",p16:"Regional"}, fullTimeStaff:4, elitePlayersTotal:11, elitePlayersOwn:1, categories:{klubben:79,personal:44,faciliteter:59,spelarutbildningsplan:60,tavlingsmiljo:60,traningsmiljo:75,samarbete:66,spelarlogistik:81,spelarensVardag:79}, area10:{points2026:131,diffVs2025:28,distribution:{own:7,otherSef:22,ettan:70,abroad:32},history:{"2022":92,"2023":117,"2024":86,"2025":103,"2026":131}}, comment:"Certifieringen är ett bra verktyg för spelarutbildningen och ungdomsverksamheten att kunna se sin utveckling över tid." },
+  { id:"djurgardens-if", name:"Djurgårdens IF", league:"Allsvenskan", stars:5, group:1, responsible:{name:"Joel Riddez",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:13, elitePlayersTotal:64, elitePlayersOwn:1, categories:{klubben:87,personal:65,faciliteter:85,spelarutbildningsplan:85,tavlingsmiljo:94,traningsmiljo:93,samarbete:68,spelarlogistik:89,spelarensVardag:91}, area10:{points2026:727,diffVs2025:126,distribution:{own:14,otherSef:421,ettan:202,abroad:90},history:{"2022":396,"2023":310,"2024":382,"2025":601,"2026":727}}, comment:"Certifieringen är en del av vår utvärdering varje år och ett bra stöd för att göra verksamheten ännu bättre." },
+  { id:"falkenbergs-ff", name:"Falkenbergs FF", league:"Superettan", stars:2, group:3, responsible:{name:"Joel Nilsson",role:"Akademichef"}, series:{p19:"Regional",p17:"Regional",p16:"Regional"}, fullTimeStaff:4, elitePlayersTotal:3, elitePlayersOwn:1, categories:{klubben:88,personal:29,faciliteter:49,spelarutbildningsplan:52,tavlingsmiljo:59,traningsmiljo:58,samarbete:35,spelarlogistik:80,spelarensVardag:29}, area10:{points2026:68,diffVs2025:-26,distribution:{own:25,otherSef:29,ettan:14,abroad:0},history:{"2022":304,"2023":169,"2024":193,"2025":94,"2026":68}}, comment:"Certifieringen är ett bra stöd för vår förening för att skapa en bra grund och struktur i spelarutbildningen." },
+  { id:"gais", name:"GAIS", league:"Allsvenskan", stars:2, group:3, responsible:{name:"Erik Rydén",role:"Tf. Akademichef"}, series:{p19:"Allsvenskan",p17:"Regional",p16:"Allsvenskan"}, fullTimeStaff:4.5, elitePlayersTotal:16, elitePlayersOwn:5, categories:{klubben:36,personal:31,faciliteter:65,spelarutbildningsplan:42,tavlingsmiljo:67,traningsmiljo:46,samarbete:46,spelarlogistik:42,spelarensVardag:55}, area10:{points2026:258,diffVs2025:51,distribution:{own:152,otherSef:54,ettan:41,abroad:11},history:{"2022":158,"2023":180,"2024":225,"2025":207,"2026":258}}, comment:"Vi har tagit steg i område 10 när det gäller att få ut fler seniorspelare i elitmiljö som är resultatet av ett hårt arbete." },
+  { id:"gif-sundsvall", name:"GIF Sundsvall", league:"Superettan", stars:2, group:3, responsible:{name:"Johanna Fjäll Vedin",role:"Tf. Akademichef"}, series:{p19:"Superettan",p17:"Allsvenskan",p16:"Regional"}, fullTimeStaff:6.5, elitePlayersTotal:17, elitePlayersOwn:10, categories:{klubben:88,personal:53,faciliteter:66,spelarutbildningsplan:53,tavlingsmiljo:52,traningsmiljo:52,samarbete:63,spelarlogistik:75,spelarensVardag:62}, area10:{points2026:230,diffVs2025:-6,distribution:{own:162,otherSef:29,ettan:39,abroad:0},history:{"2022":329,"2023":396,"2024":236,"2025":236,"2026":230}}, comment:"Certifieringen hjälper oss att höja kvaliteten på det vi redan gör bra men också vad vi vill utveckla vidare." },
+  { id:"halmstads-bk", name:"Halmstads BK", league:"Allsvenskan", stars:3, group:2, responsible:{name:"Robert Nordström",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:6, elitePlayersTotal:32, elitePlayersOwn:3, categories:{klubben:45,personal:38,faciliteter:51,spelarutbildningsplan:60,tavlingsmiljo:85,traningsmiljo:55,samarbete:47,spelarlogistik:76,spelarensVardag:53}, area10:{points2026:599,diffVs2025:10,distribution:{own:101,otherSef:112,ettan:257,abroad:129},history:{"2022":880,"2023":986,"2024":596,"2025":589,"2026":599}}, comment:"Vi i HBK ser Certifieringen som ett positivt hjälpverktyg som får oss att varje år ta steg framåt." },
+  { id:"hammarby-if", name:"Hammarby IF", league:"Allsvenskan", stars:6, group:1, responsible:{name:"Jocke Rydberg",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:19.5, elitePlayersTotal:78, elitePlayersOwn:2, categories:{klubben:100,personal:80,faciliteter:79,spelarutbildningsplan:90,tavlingsmiljo:83,traningsmiljo:96,samarbete:49,spelarlogistik:100,spelarensVardag:95}, area10:{points2026:1469,diffVs2025:-128,distribution:{own:123,otherSef:421,ettan:234,abroad:691},history:{"2022":727,"2023":990,"2024":1314,"2025":1597,"2026":1469}}, comment:"SEF läser det vi skrivit och kommer sen och kollar på det vi gör. På det sättet blir vi lite bättre från år till år." },
+  { id:"helsingborgs-if", name:"Helsingborgs IF", league:"Superettan", stars:4, group:2, responsible:{name:"Martin Biärsjö",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:5, elitePlayersTotal:35, elitePlayersOwn:9, categories:{klubben:91,personal:49,faciliteter:80,spelarutbildningsplan:87,tavlingsmiljo:91,traningsmiljo:78,samarbete:74,spelarlogistik:87,spelarensVardag:84}, area10:{points2026:918,diffVs2025:23,distribution:{own:245,otherSef:216,ettan:151,abroad:306},history:{"2022":869,"2023":920,"2024":976,"2025":895,"2026":918}}, comment:"Certifieringsarbetet är ett bra verktyg för oss att utvärdera och utveckla vårt arbete." },
+  { id:"if-brommapojkarna", name:"IF Brommapojkarna", league:"Allsvenskan", stars:6, group:1, responsible:{name:"Erik Nathorst Windahl",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:13, elitePlayersTotal:71, elitePlayersOwn:8, categories:{klubben:100,personal:66,faciliteter:85,spelarutbildningsplan:74,tavlingsmiljo:92,traningsmiljo:81,samarbete:50,spelarlogistik:94,spelarensVardag:87}, area10:{points2026:2174,diffVs2025:-121,distribution:{own:345,otherSef:634,ettan:223,abroad:972},history:{"2022":1580,"2023":1476,"2024":1775,"2025":2295,"2026":2174}}, comment:"Certifieringen fortsätter utvecklas, och vi parallellt med den. Vi använder den som ett av flera verktyg." },
+  { id:"if-elfsborg", name:"IF Elfsborg", league:"Allsvenskan", stars:3, group:2, responsible:{name:"Tobias Edenvik",role:"Sportchef ungdom"}, series:{p19:"Superettan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:8, elitePlayersTotal:18, elitePlayersOwn:3, categories:{klubben:74,personal:54,faciliteter:88,spelarutbildningsplan:59,tavlingsmiljo:70,traningsmiljo:57,samarbete:60,spelarlogistik:77,spelarensVardag:65}, area10:{points2026:558,diffVs2025:4,distribution:{own:65,otherSef:101,ettan:54,abroad:338},history:{"2022":502,"2023":457,"2024":542,"2025":554,"2026":558}}, comment:"Struktur, strategi och hur vi kan utvecklas." },
+  { id:"ifk-goteborg", name:"IFK Göteborg", league:"Allsvenskan", stars:5, group:1, responsible:{name:"Jonas Olsson",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:10.5, elitePlayersTotal:47, elitePlayersOwn:6, categories:{klubben:93,personal:58,faciliteter:85,spelarutbildningsplan:82,tavlingsmiljo:91,traningsmiljo:75,samarbete:77,spelarlogistik:84,spelarensVardag:77}, area10:{points2026:963,diffVs2025:149,distribution:{own:173,otherSef:410,ettan:160,abroad:220},history:{"2022":770,"2023":974,"2024":875,"2025":814,"2026":963}}, comment:"Genom nätverket kring SEF:s certifiering får vi möjlighet att besöka andra klubbar och inspireras av deras arbetssätt." },
+  { id:"ifk-norrkoping", name:"IFK Norrköping", league:"Superettan", stars:5, group:1, responsible:{name:"Daniel Lindahl",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:10, elitePlayersTotal:30, elitePlayersOwn:7, categories:{klubben:100,personal:69,faciliteter:95,spelarutbildningsplan:96,tavlingsmiljo:86,traningsmiljo:93,samarbete:66,spelarlogistik:91,spelarensVardag:91}, area10:{points2026:623,diffVs2025:25,distribution:{own:249,otherSef:125,ettan:112,abroad:137},history:{"2022":569,"2023":643,"2024":457,"2025":598,"2026":623}}, comment:"Certifieringen sätter ramar för oss klubbar att genomföra ett systematiskt arbete från de yngsta åldrarna in i styrelserummet." },
+  { id:"ifk-varnamo", name:"IFK Värnamo", league:"Superettan", stars:1, group:4, responsible:{name:"Igor Krulj",role:"Akademichef"}, series:{p19:"Superettan",p17:"Regional",p16:"Ej anmäld"}, fullTimeStaff:3.5, elitePlayersTotal:8, elitePlayersOwn:4, categories:{klubben:47,personal:22,faciliteter:50,spelarutbildningsplan:41,tavlingsmiljo:45,traningsmiljo:34,samarbete:34,spelarlogistik:47,spelarensVardag:19}, area10:{points2026:164,diffVs2025:-45,distribution:{own:87,otherSef:14,ettan:0,abroad:63},history:{"2022":162,"2023":140,"2024":252,"2025":209,"2026":164}}, comment:"Certifieringen är ett viktigt verktyg i vårt arbete med att långsiktigt utveckla och kvalitetssäkra spelarutbildningen." },
+  { id:"ik-brage", name:"IK Brage", league:"Superettan", stars:2, group:3, responsible:{name:"Robin Laszlo",role:"Akademichef"}, series:{p19:"Superettan",p17:"Regional",p16:"Regional"}, fullTimeStaff:3, elitePlayersTotal:0, elitePlayersOwn:0, categories:{klubben:73,personal:38,faciliteter:70,spelarutbildningsplan:56,tavlingsmiljo:50,traningsmiljo:53,samarbete:39,spelarlogistik:69,spelarensVardag:52}, area10:{points2026:0,diffVs2025:-18,distribution:{own:0,otherSef:0,ettan:0,abroad:0},history:{"2022":28,"2023":38,"2024":27,"2025":18,"2026":0}}, comment:"Certifieringen hjälper oss att identifiera såväl styrkor som utvecklingsområden och ger vägledning i prioriteringar." },
+  { id:"ik-oddevold", name:"IK Oddevold", league:"Superettan", stars:1, group:4, responsible:{name:"Stratos Kenstanlis",role:"Akademi- och utvecklingschef"}, series:{p19:"Regional",p17:"Regional",p16:"Regional"}, fullTimeStaff:1, elitePlayersTotal:2, elitePlayersOwn:0, categories:{klubben:65,personal:19,faciliteter:48,spelarutbildningsplan:31,tavlingsmiljo:45,traningsmiljo:24,samarbete:30,spelarlogistik:50,spelarensVardag:19}, area10:{points2026:162,diffVs2025:68,distribution:{own:0,otherSef:0,ettan:0,abroad:162},history:{"2022":0,"2023":0,"2024":0,"2025":94,"2026":162}}, comment:"Certifieringen har hjälpt oss att förbättra vår verksamhet för spelare och ledare." },
+  { id:"ik-sirius", name:"IK Sirius", league:"Allsvenskan", stars:3, group:2, responsible:{name:"Oscar Zettergren",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:13.5, elitePlayersTotal:17, elitePlayersOwn:3, categories:{klubben:59,personal:52,faciliteter:72,spelarutbildningsplan:50,tavlingsmiljo:76,traningsmiljo:73,samarbete:57,spelarlogistik:73,spelarensVardag:75}, area10:{points2026:383,diffVs2025:-153,distribution:{own:108,otherSef:148,ettan:62,abroad:65},history:{"2022":302,"2023":344,"2024":392,"2025":536,"2026":383}}, comment:"Certifieringen fortsätter hjälpa klubbarna att peka ut områden att utveckla." },
+  { id:"kalmar-ff", name:"Kalmar FF", league:"Allsvenskan", stars:3, group:2, responsible:{name:"Sebastian Hultman",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Regional"}, fullTimeStaff:8, elitePlayersTotal:17, elitePlayersOwn:3, categories:{klubben:76,personal:37,faciliteter:72,spelarutbildningsplan:59,tavlingsmiljo:71,traningsmiljo:52,samarbete:65,spelarlogistik:72,spelarensVardag:53}, area10:{points2026:518,diffVs2025:0,distribution:{own:101,otherSef:259,ettan:50,abroad:108},history:{"2022":551,"2023":491,"2024":382,"2025":518,"2026":518}}, comment:"Certifieringen är en god kompass för oss i Kalmar FF för att prioritera fokusområden." },
+  { id:"landskrona-bois", name:"Landskrona BoIS", league:"Superettan", stars:3, group:2, responsible:{name:"Kalle Willstrand",role:"Akademichef"}, series:{p19:"Superettan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:3.5, elitePlayersTotal:12, elitePlayersOwn:4, categories:{klubben:85,personal:39,faciliteter:76,spelarutbildningsplan:64,tavlingsmiljo:78,traningsmiljo:79,samarbete:38,spelarlogistik:72,spelarensVardag:63}, area10:{points2026:365,diffVs2025:-31,distribution:{own:58,otherSef:0,ettan:48,abroad:259},history:{"2022":347,"2023":338,"2024":398,"2025":396,"2026":365}}, comment:"Certifieringen ger oss en tydlig struktur och möjlighet att utvärdera vårt arbete utifrån ett helhetsperspektiv." },
+  { id:"ljungskile-sk", name:"Ljungskile SK", league:"Superettan", stars:1, group:4, responsible:{name:"Henrik Fridolfsson",role:"Akademi- och utvecklingschef"}, series:{p19:"Regional",p17:"Regional",p16:"Ej anmäld"}, fullTimeStaff:1, elitePlayersTotal:1, elitePlayersOwn:1, categories:{klubben:78,personal:26,faciliteter:45,spelarutbildningsplan:44,tavlingsmiljo:27,traningsmiljo:49,samarbete:5,spelarlogistik:55,spelarensVardag:33}, area10:{points2026:29,diffVs2025:null,isNew2026:true,distribution:{own:29,otherSef:0,ettan:0,abroad:0},history:{"2022":null,"2023":null,"2024":null,"2025":null,"2026":29}}, comment:"Certifieringen har gett oss ett jättebra verktyg för att analysera vår egna verksamhet." },
+  { id:"malmo-ff", name:"Malmö FF", league:"Allsvenskan", stars:7, group:1, responsible:{name:"Per Ågren",role:"Sportchef ungdom"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:22.5, elitePlayersTotal:64, elitePlayersOwn:8, categories:{klubben:100,personal:76,faciliteter:83,spelarutbildningsplan:86,tavlingsmiljo:98,traningsmiljo:97,samarbete:92,spelarlogistik:94,spelarensVardag:81}, area10:{points2026:2295,diffVs2025:50,distribution:{own:457,otherSef:623,ettan:196,abroad:1019},history:{"2022":1987,"2023":1982,"2024":2108,"2025":2245,"2026":2295}}, comment:"Certifieringen har blivit ett viktigt verktyg för vår organisation när det kommer till bekräftelse på vad vi gör bra och kunskap om vad vi kan göra bättre." },
+  { id:"mjallby-aif", name:"Mjällby AIF", league:"Allsvenskan", stars:4, group:2, responsible:{name:"Patrik Rosengren",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:11, elitePlayersTotal:19, elitePlayersOwn:3, categories:{klubben:98,personal:56,faciliteter:69,spelarutbildningsplan:52,tavlingsmiljo:76,traningsmiljo:72,samarbete:78,spelarlogistik:92,spelarensVardag:81}, area10:{points2026:450,diffVs2025:148,distribution:{own:166,otherSef:155,ettan:75,abroad:54},history:{"2022":158,"2023":283,"2024":221,"2025":302,"2026":450}}, comment:"Att varje år få externa ögon som utvärderar våra processer hjälper oss att ta kliv år för år." },
+  { id:"norrby-if", name:"Norrby IF", league:"Superettan", stars:1, group:4, responsible:{name:"Niklas Klingberg",role:"Akademichef"}, series:{p19:"Superettan",p17:"Regional",p16:"Regional"}, fullTimeStaff:1, elitePlayersTotal:5, elitePlayersOwn:3, categories:{klubben:90,personal:19,faciliteter:54,spelarutbildningsplan:34,tavlingsmiljo:50,traningsmiljo:30,samarbete:13,spelarlogistik:46,spelarensVardag:26}, area10:{points2026:119,diffVs2025:42,distribution:{own:51,otherSef:36,ettan:0,abroad:32},history:{"2022":108,"2023":79,"2024":67,"2025":77,"2026":119}}, comment:"Certifieringen hjälper oss att säkerställa och dokumentera att vi gör rätt saker." },
+  { id:"sandvikens-if", name:"Sandvikens IF", league:"Superettan", stars:1, group:4, responsible:{name:"Pär Nordström",role:"Akademi- och utvecklingschef"}, series:{p19:"Regional",p17:"Regional",p16:"Regional"}, fullTimeStaff:1.5, elitePlayersTotal:2, elitePlayersOwn:0, categories:{klubben:74,personal:37,faciliteter:65,spelarutbildningsplan:60,tavlingsmiljo:31,traningsmiljo:58,samarbete:0,spelarlogistik:74,spelarensVardag:54}, area10:{points2026:43,diffVs2025:0,distribution:{own:43,otherSef:0,ettan:0,abroad:0},history:{"2022":0,"2023":0,"2024":29,"2025":43,"2026":43}}, comment:"Certifieringen är för oss en riktlinje i vad vi ska förbättra och utveckla för att hela tiden ta ytterligare steg." },
+  { id:"varbergs-bois", name:"Varbergs BoIS", league:"Superettan", stars:2, group:3, responsible:{name:"Martin Skogman",role:"Akademichef"}, series:{p19:"Superettan",p17:"Allsvenskan",p16:"Regional"}, fullTimeStaff:2, elitePlayersTotal:14, elitePlayersOwn:4, categories:{klubben:91,personal:33,faciliteter:49,spelarutbildningsplan:50,tavlingsmiljo:63,traningsmiljo:45,samarbete:36,spelarlogistik:77,spelarensVardag:49}, area10:{points2026:189,diffVs2025:20,distribution:{own:83,otherSef:36,ettan:70,abroad:0},history:{"2022":135,"2023":101,"2024":146,"2025":169,"2026":189}}, comment:"Certifieringen hjälper oss som klubb att se vad vi gör bra men också vad vi saknar i vår spelarutbildning." },
+  { id:"vasteras-sk", name:"Västerås SK", league:"Allsvenskan", stars:3, group:2, responsible:{name:"James Vaughan",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Regional"}, fullTimeStaff:6, elitePlayersTotal:17, elitePlayersOwn:0, categories:{klubben:86,personal:46,faciliteter:70,spelarutbildningsplan:59,tavlingsmiljo:65,traningsmiljo:73,samarbete:61,spelarlogistik:89,spelarensVardag:50}, area10:{points2026:288,diffVs2025:65,distribution:{own:0,otherSef:155,ettan:72,abroad:61},history:{"2022":121,"2023":158,"2024":67,"2025":223,"2026":288}}, comment:null },
+  { id:"orebro-sk", name:"Örebro SK", league:"Superettan", stars:2, group:3, responsible:{name:"Samuel Wowoah",role:"Akademichef"}, series:{p19:"Allsvenskan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:3.5, elitePlayersTotal:21, elitePlayersOwn:6, categories:{klubben:66,personal:30,faciliteter:62,spelarutbildningsplan:47,tavlingsmiljo:64,traningsmiljo:48,samarbete:55,spelarlogistik:61,spelarensVardag:59}, area10:{points2026:403,diffVs2025:-83,distribution:{own:126,otherSef:115,ettan:67,abroad:95},history:{"2022":265,"2023":369,"2024":247,"2025":486,"2026":403}}, comment:"Certifieringen är ett mycket värdefullt verktyg för att kvalitetssäkra och vidareutveckla vår verksamhet." },
+  { id:"orgryte-is", name:"Örgryte IS", league:"Allsvenskan", stars:2, group:3, responsible:{name:"Jörgen Lennartsson",role:"Akademi- och utvecklingschef"}, series:{p19:"Superettan",p17:"Allsvenskan",p16:"Allsvenskan"}, fullTimeStaff:5, elitePlayersTotal:10, elitePlayersOwn:2, categories:{klubben:42,personal:41,faciliteter:62,spelarutbildningsplan:44,tavlingsmiljo:80,traningsmiljo:61,samarbete:48,spelarlogistik:65,spelarensVardag:48}, area10:{points2026:101,diffVs2025:-52,distribution:{own:50,otherSef:11,ettan:40,abroad:0},history:{"2022":223,"2023":225,"2024":112,"2025":153,"2026":101}}, comment:null },
+  { id:"osters-if", name:"Östers IF", league:"Superettan", stars:3, group:2, responsible:{name:"Christian Järdler",role:"Akademichef"}, series:{p19:"Superettan",p17:"Regional",p16:"Allsvenskan"}, fullTimeStaff:3, elitePlayersTotal:11, elitePlayersOwn:3, categories:{klubben:89,personal:42,faciliteter:65,spelarutbildningsplan:67,tavlingsmiljo:65,traningsmiljo:59,samarbete:74,spelarlogistik:83,spelarensVardag:70}, area10:{points2026:261,diffVs2025:45,distribution:{own:69,otherSef:86,ettan:52,abroad:54},history:{"2022":185,"2023":142,"2024":177,"2025":216,"2026":261}}, comment:"Certifieringen fungerar som inspiration och stöd i vår utveckling och är viktig i argumentationen med styrelsen." },
+  { id:"ostersunds-fk", name:"Östersunds FK", league:"Superettan", stars:1, group:4, responsible:{name:"Jörgen Zetterström",role:"Akademichef"}, series:{p19:"Regional",p17:"Regional",p16:"Regional"}, fullTimeStaff:2.5, elitePlayersTotal:1, elitePlayersOwn:0, categories:{klubben:35,personal:21,faciliteter:54,spelarutbildningsplan:33,tavlingsmiljo:33,traningsmiljo:29,samarbete:28,spelarlogistik:60,spelarensVardag:23}, area10:{points2026:18,diffVs2025:4,distribution:{own:18,otherSef:0,ettan:0,abroad:0},history:{"2022":18,"2023":0,"2024":23,"2025":14,"2026":18}}, comment:null }
+];
+
+const MANUAL_DATA = {
+  area10MaxPoints: 2200,
+  groups: [
+    { id:1, name:"Grupp 1", label:"Grupp 1 (5–7 stjärnor)" },
+    { id:2, name:"Grupp 2", label:"Grupp 2 (3–4 stjärnor)" },
+    { id:3, name:"Grupp 3", label:"Grupp 3 (2 stjärnor)" },
+    { id:4, name:"Grupp 4", label:"Grupp 4 (1 stjärna)" }
+  ],
+  categories: [
+    {
+      key:"klubben", number:1, name:"Klubben", shortName:"Klubben", maxPoints:455, fixedPoints:235, variablePoints:220,
+      manualRefs:["1A–1D (fasta)", "5A, 5C–5D (rörliga)"], priorityType:"quick_win",
+      checklist:[
+        "1A.1–1A.6: Genomför SWOT-analys, fastställ KPI:er och årsuppföljd aktivitetsplan för klubb och akademi (100 p fast + 100 p rörlig).",
+        "1B.1–1B.3: Redovisa resultat 2025, budget 2026 enligt mall samt akademins procentandel av totalbudget senast 28/2 (45 p).",
+        "1C & 5C: Styrelsebeslutad värdegrund (<1 år), handlingsplan (droger/matchfixning/matchklimat) och 'Vaccinera klubben mot doping' (120 p).",
+        "1D & 5D: Etablera Tekniskt hjärta och Akademiråd med mandat och dokumentera minst 10 möten/år (90 p)."
+      ],
+      actionTemplate:{
+        action:"Upprätta årsplan för 10 protokollförda möten i Tekniskt hjärta och Akademiråd samt uppdatera SWOT, KPI:er och styrelsebeslutad värdegrund.",
+        owner:"Klubbchef, Styrelse & Akademichef", timeline:"0–3 månader",
+        risk:"Risk för pappersprodukt om styrelse och herrlagsledning inte deltar aktivt – integrerad nivå kontrolleras via intervjuer vid besök."
+      }
+    },
+    {
+      key:"personal", number:2, name:"Personal", shortName:"Personal", maxPoints:1535, fixedPoints:55, variablePoints:1480,
+      manualRefs:["1E–1F (fasta)", "5E–5N (rörliga)"], priorityType:"strategic",
+      checklist:[
+        "5E.1–5E.2: Konsekvent bemanning (A1–C, minst 9 mån/år) och skriftliga arbetsbeskrivningar (500 p).",
+        "5F–5I: Giltiga tränarlicenser/SEF-kurser (från 2023 eller senare) och minst 4 aktiviteter/v i P13–19 för full faktor 1,0 (570 p).",
+        "5K: Internt fortbildningsprogram (≥60 min, 1 p/h upp till 110 p) samt årlig akut skadeutbildning och fysisk HLR (125 p).",
+        "5L–5M: Månatlig tränaruppföljning per lag samt 2–4 spridda utvecklingssamtal och IUP för anställd personal (210 p).",
+        "5N: Minst 6–8 godkända digitala SEF-fortbildningar samt certifierade i Fotbollspsykologi & Fotbollsfys (50 p)."
+      ],
+      actionTemplate:{
+        action:"Inventera giltiga tränarlicenser (≥2023), schemalägg månatlig tränaruppföljning + personal-IUP och planera bemanning mot 2027 års skärpta heltidskrav.",
+        owner:"Akademichef, Tränarutvecklare & Sportchef", timeline:"3–18 månader",
+        risk:"Att anställa enbart för heltidskvoten utan tydlig tränarutveckling minskar den faktiska träningskvaliteten på plan."
+      }
+    },
+    {
+      key:"faciliteter", number:3, name:"Faciliteter", shortName:"Faciliteter", maxPoints:410, fixedPoints:410, variablePoints:0,
+      manualRefs:["1G–1K (fasta)"], priorityType:"structural",
+      checklist:[
+        "1G: Arenakrav A–F på huvudarena (≥9 hemmamatcher) för P16–19 inkl. kamera, publikavgränsning, avbytarbås med tak och tekniskt område (90 p).",
+        "1H: Fasta egna omklädningsrum för P13–15 och P16–19 (minst 30 min före/efter träning) (60 p).",
+        "1I: Fast fyslokal, behandlingsrum (medicinsk personal ≥3 pass/v), separata rum för teori & läxläsning samt boendestrategi P16–19 (140 p).",
+        "1J–1K: Fasta arbetsplatser för nyckelroller (≥50 %), möteslokal, materialtvätt samt hjärtstartare & ambulansväg på alla anläggningar (120 p)."
+      ],
+      actionTemplate:{
+        action:"Åtgärda snabba anläggningsbrister (hjärtstartare, ambulansväg, separat läxläsningsrum, tvätt) och driv kommunal dialog om gym/omklädningsrum inför nästa 3-årsbesök.",
+        owner:"Klubbchef & Anläggningsansvarig", timeline:"3–12 månader",
+        risk:"Faciliteter är fasta frågor låsta i 3-årscykel – brister vid besöket ligger kvar om de inte kompletteras inom tidsfristen."
+      }
+    },
+    {
+      key:"spelarutbildningsplan", number:4, name:"Spelarutbildningsplan", shortName:"SUP", maxPoints:500, fixedPoints:500, variablePoints:0,
+      manualRefs:["2A–2G (fasta)"], priorityType:"quick_win",
+      checklist:[
+        "2A: Spelsystem (7v7, 9v9, 11v11) med progression i roller/spelartyper samt referensvideomaterial (120 p).",
+        "2B: Fotbollsträning och målvaktsträning (vad, hur, varför) i alla tre ålderskategorier kopplat till spelets skeden (100 p).",
+        "2C: Riktlinjer för säsongsminuter (min/max) samt speltid och positionsrotation per match (30 p).",
+        "2D–2E: Åldersprogression för fotbollspsykologi (40 p) samt prehab, fys, styrka och återhämtning/kost/sömn (105 p).",
+        "2F–2G: Detaljerade medicinska/fysiska testplaner och stegvis rehabplan för huvud-, led- & muskelskador + journalföring (105 p)."
+      ],
+      actionTemplate:{
+        action:"Revidera SUP med tydlig progression mellan P10–19, bygg videobibliotek för spelsystemet och förankra planen praktiskt med alla tränare.",
+        owner:"Tränarutvecklare, Akademichef & Specialister", timeline:"1–4 månader",
+        risk:"En 'hyllvärmare' ger bara nivån 'Finns' (~1/3 poäng) – integrerad nivå kräver att tränarna tillämpar SUP på plan."
+      }
+    },
+    {
+      key:"tavlingsmiljo", number:5, name:"Tävlingsmiljö", shortName:"Tävlingsmiljö", maxPoints:1230, fixedPoints:130, variablePoints:1100,
+      manualRefs:["3A–3B (fasta)", "9A–9F (rörliga)"], priorityType:"strategic",
+      checklist:[
+        "3A–3B: Riktlinjer med progression för spelarnas och tränarteamets ansvar före, under och efter match (130 p).",
+        "9A–9B: Fullfölj nationella serier (specifikt grundkrav nivå 4–7), Ligacupen Elit/reservlag samt Ligacupen 25/26 (440 p).",
+        "9C–9D: Upp till 12 nationella matcher/år i P13–15 + SEF Trophy samt upp till 6 kvalificerade internationella matcher/år i P13–19 (360 p).",
+        "9E: Dokumentera samtliga matchminuter (serie, cup, träningsmatch) sorterbart per vecka/månad och analysera mot 2C.1 (150 p).",
+        "9F: Filma ≥50 % av matcherna i P13–15 och 100 % i P16–19 med kontinuerlig videoanalys (150 p)."
+      ],
+      actionTemplate:{
+        action:"Säkra årlig matchplanering (nationella & internationella matcher), inför enhetlig speltidsloggning och standardisera videoanalys i Spiideo/Wyscout.",
+        owner:"Akademichef, Lagtränare & Matchanalytiker", timeline:"2–12 månader",
+        risk:"Kortsiktig resultatjakt för att nå Allsvenskan på bekostnad av speltidsriktlinjer kan hämma långsiktig spelarutveckling."
+      }
+    },
+    {
+      key:"traningsmiljo", number:6, name:"Träningsmiljö", shortName:"Träningsmiljö", maxPoints:1320, fixedPoints:570, variablePoints:750,
+      manualRefs:["3C–3F (fasta)", "7A–7D (rörliga)", "Grundkriterium 7D"], priorityType:"strategic",
+      checklist:[
+        "3C–3D: Rutiner för spelare & tränarteam vid träning. Integrerad nivå kräver ≥3 tränare/specialister per pass i P13–19 (355 p).",
+        "3E–3F: Periodiseringsplan fotbollsinnehåll (≥3-v-perioder) & belastning (P16–19) samt veckovis prehab, fys och styrka (215 p).",
+        "7A: Träningsmängd & planyta (P10–12 ≥120 pass; P13–15 ≥140 pass; P16–19 ≥160 pass inkl. 2 pass/v på hel 11-manna) (225 p).",
+        "7B–7C: Samlad träningsdokumentation för hela året (300 p) samt veckovis filmning och återkoppling på träning P13–19 (105 p).",
+        "7D (Grundkriterium 28/2): Årshjul per lag (ger faktor 1,0 istället för 0,6!) samt 2–3 spridda utvärderingar/år (120 p)."
+      ],
+      actionTemplate:{
+        action:"Ladda upp fullständiga årshjul (7D) senast 28/2, inför digital träningsloggning kopplad till LOK-stöd (7B) och säkra 3-personers teamstruktur i P13–19.",
+        owner:"Tränarutvecklare, Huvudtränare & Fystränare", timeline:"1–6 månader",
+        risk:"Administrativ överbelastning på tränare om träningsdokumentation inte görs smidigt i ett gemensamt digitalt verktyg."
+      }
+    },
+    {
+      key:"samarbete", number:7, name:"Samarbete", shortName:"Samarbete", maxPoints:745, fixedPoints:255, variablePoints:490,
+      manualRefs:["4A–4E (fasta)", "8A–8E (rörliga)", "Grundkriterier 4A/4B/4E"], priorityType:"structural",
+      checklist:[
+        "4A & 8A (Grundkriterier 28/2): Avtal + SvFF-profil högstadium (åk 7–9 i drift ≥1 läsår), akademitränare (≥UEFA B), ≥2 förmiddagspass/v (195 p).",
+        "4B & 8B (Grundkriterier 28/2): NIU/Tävlingsidrott gymnasium (åk 1–3), ≥3 förmiddagspass/v, UEFA A/YE + lärarexamen, belastningskontroll (350 p).",
+        "4C & 8C: Skriftligt avtal med högskola/universitet kring forskning och praktikplatser ≥18 veckor (50 p).",
+        "4D & 8D: Regional samarbetspolicy + minst 5 (upp till 25) fortbildningar (≥90 min, ≥5 externa ledare) för lokala klubbar (105 p).",
+        "4E & 8E: Uppfyll grundkrav för valt fördjupat profilsamarbete (extra högstadium, regionala klubbar eller intern bredd P13–15) (45 p)."
+      ],
+      actionTemplate:{
+        action:"Säkra grundkriterierna i 4A/4B inför 28/2 (varje kriterium ger +25 % multiplikator!), starta 5–10 regionala fortbildningar (8D) och teckna praktikavtal (8C).",
+        owner:"Akademichef & Skol-/Samarbetsansvarig", timeline:"2–12 månader",
+        risk:"Skolsamarbeten kräver minst ett läsårs drift – lång ledtid gör att försenade avtal kostar poäng ett helt år."
+      }
+    },
+    {
+      key:"spelarlogistik", number:8, name:"Spelarlogistik", shortName:"Spelarlogistik", maxPoints:705, fixedPoints:495, variablePoints:210,
+      manualRefs:["4F–4L (fasta)", "8F–8H (rörliga)", "Grundkriterium 4H"], priorityType:"quick_win",
+      checklist:[
+        "4F & 8F: Styrelseförankrad truppmodell för herrlaget samt redovisning efter vår- (25/3) och sommarfönster (31/8) (80 p).",
+        "4G & 8G: Definition av övergångsspelare, stegvis process mot A-lag, namnlista och uppföljning vid utlån (§14) (120 p).",
+        "4H (Grundkriterium 28/2): Scoutingorganisation, anställd scout, mötesstruktur & årsplan + scoutingmall med biologisk mognad (100 p).",
+        "4I–4L: Utsedd kontaktperson mot moderklubbar/agenter, skadekontroll, introduktion, övergångstränare internt (≥50 %) samt avslut (305 p).",
+        "8H: Kvartalsvis dokumentation av prestation och potential i P13–19 inkl. födelsedatum och biologisk mognad (100 p)."
+      ],
+      actionTemplate:{
+        action:"Förankra herrlagets spelarlogistikmodell i styrelsen (4F), fastställ rutiner för övergångsspelare/utlån (4G/8G) och genomför kvartalsvisa potentialgenomgångar (8H).",
+        owner:"Sportchef, Akademichef, Övergångstränare & Scout", timeline:"1–4 månader",
+        risk:"Att bedöma spelarpotential utan hänsyn till biologisk mognadsgrad skapar selektionsbias mot tidigt utvecklade spelare."
+      }
+    },
+    {
+      key:"spelarensVardag", number:9, name:"Spelarens vardag", shortName:"Spelarens vardag", maxPoints:900, fixedPoints:0, variablePoints:900,
+      manualRefs:["6A–6I (rörliga)"], priorityType:"strategic",
+      checklist:[
+        "6A–6B (Delredovisning 15/4 vid besök): 3–4 spridda utvecklingssamtal/år (≥12 spelare/lag) och levande IUP + egna videoklipp & referensklipp (470 p).",
+        "6C: Generella karriärplaner i P13–15 och individuella i P16–19 för minst 12 spelare per åldersgrupp (60 p).",
+        "6D–6E: Monitorera spelartillgänglighet, dagligt välmående i P16–19 samt uppskattad & extern belastning i P13–19 (165 p).",
+        "6F–6G: Fotbollsmedicinsk screening (hjärtscreening/EKG enligt RF i P16–19) och 4 spridda fystester/år (135 p).",
+        "6H–6I: 2–4 mätningar av biologisk mognad + bio-banding (≥2 ggr/mån) samt digitala SEF-fortbildningar P13–19 (70 p)."
+      ],
+      actionTemplate:{
+        action:"Genomför tidiga utvecklingssamtal (delredovisning 15/4), koppla videoklipp till varje IUP (6B.7), inför dagligt välmående i P16–19 och 4 spridda fystester.",
+        owner:"Akademichef, Lagtränare, Fys- & Medicinskt team", timeline:"1–6 månader",
+        risk:"Att fylla i IUP och välmåendedata enbart för certifiering utan dialog i vardagen gör att spelaren inte äger sin utveckling."
+      }
+    }
+  ],
+  starLevels: [
+    { stars:1, tier:"Lokal", minPoints:2500, sefGrant2026:210000, req2026:{minFullTime:1, minAllsvenskanTeams:0, minRegionalTeams:2, seriesText:"Minst 2 av 3 lag på minst regional nivå", minArea10Points:0, roles:["Akademichef: Minst C-kat (50 %)"]}, req2027:{minFullTime:0.5, roles:["Akademichef: Minst C-kat (D-kat försvinner)"]} },
+    { stars:2, tier:"Lokal", minPoints:3750, sefGrant2026:320000, req2026:{minFullTime:2, minAllsvenskanTeams:0, minRegionalTeams:2, seriesText:"Minst 2 av 3 lag på minst regional nivå", minArea10Points:0, roles:["Akademichef: Minst C-kat (50 %)"]}, req2027:{minFullTime:2, roles:["Akademichef: Minst B/C-kat (D-kat försvinner)"]} },
+    { stars:3, tier:"Regional", minPoints:5000, sefGrant2026:430000, req2026:{minFullTime:3, minAllsvenskanTeams:0, minRegionalTeams:2, seriesText:"Minst 2 av 3 lag på minst regional nivå", minArea10Points:0, roles:["Akademichef: Minst C-kat (50 %)"]}, req2027:{minFullTime:4, roles:["Akademichef: Minst A2/B-kat"]} },
+    { stars:4, tier:"Regional", minPoints:6000, sefGrant2026:540000, req2026:{minFullTime:4, minAllsvenskanTeams:0, minRegionalTeams:3, seriesText:"Samtliga 3 lag (P16, P17, P19) på minst regional nivå", minArea10Points:225, roles:["Akademichef: Minst B-kat (ej lagtränare) eller A1"]}, req2027:{minFullTime:6, roles:["Akademichef: Minst A2/B-kat (ej lagtränare)","Tränarutvecklare: Minst A2/B-kat (ej lagtränare)"]} },
+    { stars:5, tier:"Nationell", minPoints:7000, sefGrant2026:650000, req2026:{minFullTime:6, minAllsvenskanTeams:1, minRegionalTeams:3, seriesText:"Minst 1 lag Allsvenskan, övriga minst regional", minArea10Points:450, roles:["Akademichef: A1 (100 %)","Tränarutvecklare: Minst A2 (ev. komb. övergång)","Övergångstränare: Minst C-kat (50 %)"]}, req2027:{minFullTime:8, roles:["Akademichef: A1 (100 %)","Tränarutvecklare: Minst A2","Övergångstränare: Minst C-kat"]} },
+    { stars:6, tier:"Nationell", minPoints:8000, sefGrant2026:650000, req2026:{minFullTime:10, minAllsvenskanTeams:2, minRegionalTeams:3, seriesText:"Minst 2 lag Allsvenskan, övrigt minst regional", minArea10Points:900, roles:["Akademichef: A1 (100 %)","Tränarutvecklare: A1 (100 %)","Övergångstränare: Minst C-kat (50 %)"]}, req2027:{minFullTime:13, roles:["Akademichef: A1 (100 %)","Tränarutvecklare: A1 (100 %)","Övergångstränare: Minst C-kat"]} },
+    { stars:7, tier:"Internationell", minPoints:9000, sefGrant2026:650000, req2026:{minFullTime:14, minAllsvenskanTeams:3, minRegionalTeams:3, seriesText:"Samtliga 3 lag (P16, P17, P19) i Allsvenskan", minArea10Points:1350, roles:["Akademichef: A1 (100 %)","Tränarutvecklare: A1 (100 %)","Övergångstränare: A1 (100 %)"]}, req2027:{minFullTime:18, roles:["Akademichef: A1","Tränarutvecklare: A1","Övergångstränare: A1","Rekryteringsansvarig (scout): Minst C-kat"]} }
+  ]
+};
+
+const CHART_THEMES = {
+  ljus: { primary:"#E94B4F", secondary:"#0C1F45", tertiary:"#64748B", compare:["#E94B4F","#0C1F45","#0D9488"], grid:"#DCE2EC", text:"#475569", bgCard:"#FFFFFF" },
+  mork: { primary:"#E94B4F", secondary:"#9AD3E2", tertiary:"#94A3B8", compare:["#E94B4F","#9AD3E2","#34D399"], grid:"#273247", text:"#CBD5E1", bgCard:"#141A26" },
+  bla:  { primary:"#E94B4F", secondary:"#9AD3E2", tertiary:"#CBD5E1", compare:["#E94B4F","#9AD3E2","#FBBF24"], grid:"#224280", text:"#D6E4F7", bgCard:"#0F234C" }
+};
+
+let state = {
+  clubs: [...DEFAULT_CLUBS_DATA].sort((a,b) => a.name.localeCompare(b.name, "sv")),
+  isCustomData: false,
+  selectedClubId: "aik",
+  activeTab: "dashboard",
+  theme: localStorage.getItem("sef-nextgen-theme") || "ljus",
+  groupFilter: "all",
+  searchQuery: "",
+  benchClubB: "malmo-ff",
+  benchClubC: "",
+  gapRuleYear: 2026,
+  sim: null,
+  actionSelectedKeys: [],
+  actionChecked: {}
+};
+
+let activeCharts = [];
+function clearCharts() {
+  activeCharts.forEach(c => { try { c.destroy(); } catch {} });
+  activeCharts = [];
+}
+
+function getSelectedClub() { return state.clubs.find(c => c.id === state.selectedClubId) || state.clubs[0]; }
+function getGroupInfo(id) { return MANUAL_DATA.groups.find(g => g.id === id) || MANUAL_DATA.groups[0]; }
+function getStarCfg(stars) { return MANUAL_DATA.starLevels.find(s => s.stars === stars) || MANUAL_DATA.starLevels[0]; }
+function fmt(n) { return (n === null || n === undefined) ? "Data saknas" : n.toLocaleString("sv-SE"); }
+
+function calcCatAvgs(list) {
+  const out = {};
+  MANUAL_DATA.categories.forEach(cat => {
+    const s = list.reduce((a, c) => a + (c.categories[cat.key] ?? 0), 0);
+    out[cat.key] = list.length ? Number((s / list.length).toFixed(1)) : 0;
+  });
+  return out;
+}
+function calcGroupArea10History(groupId) {
+  const grp = state.clubs.filter(c => c.group === groupId);
+  const res = {};
+  ["2022","2023","2024","2025","2026"].forEach(y => {
+    const vals = grp.map(c => c.area10.history[y]).filter(v => v !== null && v !== undefined);
+    res[y] = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length) : null;
+  });
+  return res;
+}
+function estimatePoints(cats, a10) {
+  const cp = MANUAL_DATA.categories.reduce((sum, cat) => sum + ((cats[cat.key] ?? 0) / 100) * cat.maxPoints, 0);
+  return Math.round(cp + Math.min(MANUAL_DATA.area10MaxPoints, Math.max(0, a10 || 0)));
+}
+function evaluateStar({ targetStars, points, staff, series, a10, ruleYear }) {
+  const cfg = getStarCfg(targetStars);
+  const vals = [series.p19, series.p17, series.p16];
+  const allsv = vals.filter(v => v === "Allsvenskan").length;
+  const reg = vals.filter(v => v === "Allsvenskan" || v === "Superettan" || v === "Regional").length;
+  const reqStaff = ruleYear === 2027 ? cfg.req2027.minFullTime : cfg.req2026.minFullTime;
+  const checks = [
+    { label:"Indikativ totalpoäng", req:`${fmt(cfg.minPoints)} p`, cur:`${fmt(points)} p`, ok: points >= cfg.minPoints },
+    { label:`Heltidstjänster (${ruleYear})`, req:`Minst ${reqStaff} st`, cur:`${staff} st`, ok: staff >= reqStaff },
+    { label:"Serienivå P16–P19", req:cfg.req2026.seriesText, cur:`${allsv} Allsv, ${reg}/3 min. reg`, ok: reg >= cfg.req2026.minRegionalTeams && allsv >= cfg.req2026.minAllsvenskanTeams },
+    { label:"Område 10 (Elitaktiva)", req: cfg.req2026.minArea10Points > 0 ? `Minst ${cfg.req2026.minArea10Points} p` : "Inget krav", cur:`${fmt(a10)} p`, ok: a10 >= cfg.req2026.minArea10Points }
+  ];
+  return {
+    allPassed: checks.every(c => c.ok),
+    checks,
+    roles: ruleYear === 2027 ? cfg.req2027.roles : cfg.req2026.roles,
+    sefGrant: cfg.sefGrant2026
+  };
+}
+function calcAchievedStars(params) {
+  let stars = 0;
+  for (let s = 1; s <= 7; s++) {
+    if (evaluateStar({ ...params, targetStars: s }).allPassed) stars = s;
+  }
+  return stars;
+}
+function resetSimForClub(club) {
+  state.sim = {
+    clubId: club.id,
+    categories: { ...club.categories },
+    area10: club.area10.points2026,
+    staff: club.fullTimeStaff,
+    series: { ...club.series },
+    targetStars: Math.min(7, club.stars + 1),
+    ruleYear: 2026
+  };
+}
+function resetActionKeysForClub(club) {
+  const sorted = [...MANUAL_DATA.categories].sort((a,b) => club.categories[a.key] - club.categories[b.key]);
+  state.actionSelectedKeys = sorted.slice(0,3).map(c => c.key);
+}
+
+function applyTheme(themeId) {
+  state.theme = themeId;
+  document.documentElement.setAttribute("data-theme", themeId);
+  localStorage.setItem("sef-nextgen-theme", themeId);
+  document.querySelectorAll(".theme-btn").forEach(btn => {
+    const active = btn.dataset.themeBtn === themeId;
+    btn.className = active
+      ? "theme-btn px-2.5 py-1 rounded-md text-xs font-bold bg-sef-red text-white shadow-sm transition"
+      : "theme-btn px-2.5 py-1 rounded-md text-xs font-semibold t-secondary hover:t-primary transition";
+  });
+  renderCurrentView();
+}
+
+function renderHeaderUI() {
+  const club = getSelectedClub();
+  document.getElementById("clubCountSubtitle").textContent = `Certifiering 2026 • ${state.clubs.length} SEF-certifierade föreningar`;
+  document.getElementById("selectedClubMeta").textContent = `Vald förening • Grupp ${club.group}`;
+  document.getElementById("selectedClubName").textContent = club.name;
+  document.getElementById("selectedClubStars").textContent = `${club.stars} ★`;
+
+  const badge = document.getElementById("customDataBadge");
+  if (state.isCustomData) {
+    badge.textContent = `Egen JSON (${state.clubs.length})`;
+    badge.classList.remove("hidden");
+    document.getElementById("resetJsonBtn").classList.remove("hidden");
+  } else {
+    badge.classList.add("hidden");
+    document.getElementById("resetJsonBtn").classList.add("hidden");
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    const active = btn.dataset.tab === state.activeTab;
+    btn.className = active
+      ? "nav-btn px-3.5 py-2 rounded-lg text-sm font-bold whitespace-nowrap bg-sef-red text-white shadow-sm transition"
+      : "nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap t-secondary hover:t-muted hover:t-primary transition";
+  });
+  renderClubDropdownList();
+}
+
+function renderClubDropdownList() {
+  const listEl = document.getElementById("clubDropdownList");
+  const filtered = state.clubs.filter(c => {
+    const mg = state.groupFilter === "all" || c.group === Number(state.groupFilter);
+    const mq = c.name.toLowerCase().includes(state.searchQuery.toLowerCase()) || c.league.toLowerCase().includes(state.searchQuery.toLowerCase());
+    return mg && mq;
+  });
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="p-4 text-xs t-secondary text-center">Ingen klubb matchade sökningen.</div>`;
+    return;
+  }
+  listEl.innerHTML = filtered.map(c => `
+    <button type="button" onclick="selectClub('${c.id}')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-sef-red/10 transition ${c.id === state.selectedClubId ? 'bg-sef-red/15' : ''}">
+      <div>
+        <div class="text-sm font-semibold t-primary">${c.name}</div>
+        <div class="text-xs t-secondary">${c.league} • Grupp ${c.group}</div>
+      </div>
+      <div class="text-xs font-extrabold text-sef-red">${c.stars} ★</div>
+    </button>
+  `).join("");
+}
+
+window.selectClub = function(id) {
+  state.selectedClubId = id;
+  const club = getSelectedClub();
+  resetSimForClub(club);
+  resetActionKeysForClub(club);
+  if (state.benchClubB === id) {
+    const alt = state.clubs.find(c => c.group === club.group && c.id !== id) || state.clubs.find(c => c.id !== id);
+    state.benchClubB = alt ? alt.id : "";
+  }
+  if (state.benchClubC === id) state.benchClubC = "";
+  document.getElementById("clubDropdownMenu").classList.add("hidden");
+  renderHeaderUI();
+  renderCurrentView();
+};
+
+function renderDashboard(main) {
+  const club = getSelectedClub();
+  const ct = CHART_THEMES[state.theme];
+  const grp = getGroupInfo(club.group);
+  const grpAvgs = calcCatAvgs(state.clubs.filter(c => c.group === club.group));
+  const natAvgs = calcCatAvgs(state.clubs);
+  const grpHist = calcGroupArea10History(club.group);
+  const dist = club.area10.distribution;
+  const distTotal = dist.own + dist.otherSef + dist.ettan + dist.abroad;
+  const distItems = [
+    { label:"Egen klubb", val:dist.own, col:"bg-sef-red" },
+    { label:"Annan SEF-klubb", val:dist.otherSef, col:"bg-sef-ice" },
+    { label:"Ettan-klubb", val:dist.ettan, col:"bg-amber-500" },
+    { label:"Utlandet", val:dist.abroad, col:"bg-emerald-500" }
+  ];
+
+  const starsHtml = Array.from({length:7}).map((_,i) => `<span class="${i < club.stars ? 'text-white' : 'text-white/30'}">★</span>`).join("");
+  const diffBadge = club.area10.diffVs2025 !== null
+    ? `<span class="text-xs font-bold ${club.area10.diffVs2025 >= 0 ? 'text-emerald-500' : 'text-sef-red'}">${club.area10.diffVs2025 > 0 ? '+' : ''}${club.area10.diffVs2025} p</span>`
+    : `<span class="text-xs font-semibold text-sef-ice">Ny 2026</span>`;
+
+  main.innerHTML = `
+    <div class="space-y-6">
+      <div class="t-card rounded-2xl shadow-sm border p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b t-border">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-2xl sm:text-3xl font-extrabold t-primary">${club.name}</h2>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold t-muted border t-primary">${club.league}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sef-red/15 text-sef-red border border-sef-red/30">${grp.label}</span>
+            </div>
+            <p class="text-sm t-secondary mt-1">Ansvarig: <strong class="t-primary">${club.responsible.name}</strong> (${club.responsible.role})</p>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-sef-red text-white px-4 py-2.5 rounded-xl self-start lg:self-auto shadow-sm">
+            <span class="text-base tracking-widest">${starsHtml}</span>
+            <span class="text-sm font-bold">${club.stars} ${club.stars === 1 ? 'stjärna' : 'stjärnor'}</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="t-muted rounded-xl p-4 border">
+            <div class="text-xs font-semibold t-secondary">Heltidstjänster</div>
+            <div class="text-2xl font-extrabold t-primary mt-1">${club.fullTimeStaff} st</div>
+            <div class="text-xs t-secondary mt-0.5">Rapporterade i profil 2026</div>
+          </div>
+          <div class="t-muted rounded-xl p-4 border">
+            <div class="text-xs font-semibold t-secondary">Nationella serier</div>
+            <div class="mt-1.5 space-y-0.5 text-xs font-bold t-primary">
+              <div>P19: ${club.series.p19}</div><div>P17: ${club.series.p17}</div><div>P16: ${club.series.p16}</div>
+            </div>
+          </div>
+          <div class="t-muted rounded-xl p-4 border">
+            <div class="text-xs font-semibold t-secondary">Elitaktiva spelare</div>
+            <div class="text-2xl font-extrabold t-primary mt-1">${club.elitePlayersTotal} st</div>
+            <div class="text-xs t-secondary mt-0.5">Varav ${club.elitePlayersOwn} i egen klubb</div>
+          </div>
+          <div class="t-muted rounded-xl p-4 border">
+            <div class="text-xs font-semibold t-secondary">Område 10 (2026)</div>
+            <div class="flex items-baseline gap-2 mt-1 flex-wrap">
+              <span class="text-2xl font-extrabold t-primary">${fmt(club.area10.points2026)} p</span>
+              ${diffBadge}
+            </div>
+            <div class="text-xs t-secondary mt-0.5">Jämfört med 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="t-card rounded-2xl shadow-sm border p-5">
+          <h3 class="text-base font-bold t-primary">Verksamhetsprofil – Kategori 1–9 (%)</h3>
+          <p class="text-xs t-secondary mb-3">Jämförelse mot ${grp.label} och nationellt snitt (${state.clubs.length} klubbar).</p>
+          <div class="h-80"><canvas id="dashRadar"></canvas></div>
+        </div>
+        <div class="t-card rounded-2xl shadow-sm border p-5">
+          <h3 class="text-base font-bold t-primary">Måluppfyllelse per kategori (%)</h3>
+          <p class="text-xs t-secondary mb-3">Stapeljämförelse för samtliga nio verksamhetskategorier.</p>
+          <div class="h-80"><canvas id="dashBar"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 t-card rounded-2xl shadow-sm border p-5">
+          <div class="flex items-start justify-between gap-2 mb-3 flex-wrap">
+            <div>
+              <h3 class="text-base font-bold t-primary">Område 10: Elitaktiva spelare – Utveckling 2022–2026</h3>
+              <p class="text-xs t-secondary">Jämförbar över tid mot medelvärdet i ${grp.label}.</p>
+            </div>
+            ${club.area10.isNew2026 ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold t-banner border">2022–2025: Data saknas (Ny 2026)</span>` : ''}
+          </div>
+          <div class="h-64"><canvas id="dashLine"></canvas></div>
+        </div>
+
+        <div class="t-card rounded-2xl shadow-sm border p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold t-primary">Poängfördelning per miljö (2026)</h3>
+            <p class="text-xs t-secondary mb-4">Var klubbens utbildade elitspelare verkar idag.</p>
+            ${distTotal > 0 ? `
+              <div class="w-full h-5 rounded-full overflow-hidden flex t-muted mb-5">
+                ${distItems.map(i => i.val > 0 ? `<div style="width:${(i.val/distTotal)*100}%" class="${i.col} h-full" title="${i.label}: ${i.val} p"></div>` : '').join("")}
+              </div>` : `<div class="p-3 rounded-lg t-muted text-xs t-secondary mb-4">Inga registrerade poäng i Område 10 under 2026.</div>`}
+            <div class="space-y-2.5">
+              ${distItems.map(i => `
+                <div class="flex items-center justify-between text-sm">
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm ${i.col}"></span><span class="t-secondary">${i.label}</span></div>
+                  <div class="font-bold t-primary">${fmt(i.val)} p <span class="text-xs t-secondary font-normal">(${distTotal ? Math.round((i.val/distTotal)*100) : 0} %)</span></div>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t t-border text-xs t-secondary italic leading-relaxed">
+            ${club.comment ? `”${club.comment}”<div class="not-italic font-bold t-primary mt-1">– ${club.responsible.name}, ${club.responsible.role}</div>` : `<span class="not-italic opacity-75">Kommentar: Data saknas (ingen kommentar inlämnad i rapporten).</span>`}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const labels = MANUAL_DATA.categories.map(c => c.shortName);
+  const clubVals = MANUAL_DATA.categories.map(c => club.categories[c.key]);
+  const grpVals = MANUAL_DATA.categories.map(c => grpAvgs[c.key]);
+  const natVals = MANUAL_DATA.categories.map(c => natAvgs[c.key]);
+
+  activeCharts.push(new Chart(document.getElementById("dashRadar"), {
+    type: "radar",
+    data: {
+      labels,
+      datasets: [
+        { label: club.name, data: clubVals, borderColor: ct.primary, backgroundColor: "rgba(233,75,79,0.25)", borderWidth: 2.5, pointBackgroundColor: ct.primary },
+        { label: `Snitt ${grp.name}`, data: grpVals, borderColor: ct.secondary, backgroundColor: "rgba(154,211,226,0.08)", borderWidth: 2, borderDash: [5,4], pointRadius: 2 },
+        { label: "Nationellt snitt", data: natVals, borderColor: ct.tertiary, backgroundColor: "transparent", borderWidth: 1.5, borderDash: [2,3], pointRadius: 0 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { r: { min: 0, max: 100, grid: { color: ct.grid }, angleLines: { color: ct.grid }, pointLabels: { color: ct.text, font: { size: 11, weight: "600" } }, ticks: { color: ct.text, backdropColor: "transparent", stepSize: 25 } } },
+      plugins: { legend: { labels: { color: ct.text, font: { size: 11 } } } }
+    }
+  }));
+
+  activeCharts.push(new Chart(document.getElementById("dashBar"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        { label: club.name, data: clubVals, backgroundColor: ct.primary, borderRadius: 4 },
+        { label: `Snitt ${grp.name}`, data: grpVals, backgroundColor: ct.secondary, borderRadius: 4 },
+        { label: "Nationellt snitt", data: natVals, backgroundColor: ct.tertiary, borderRadius: 4 }
+      ]
+    },
+    options: {
+      indexAxis: "y", responsive: true, maintainAspectRatio: false,
+      scales: {
+        x: { min: 0, max: 100, grid: { color: ct.grid }, ticks: { color: ct.text, callback: v => v + "%" } },
+        y: { grid: { display: false }, ticks: { color: ct.text, font: { size: 11 } } }
+      },
+      plugins: { legend: { labels: { color: ct.text, font: { size: 11 } } } }
+    }
+  }));
+
+  const years = ["2022","2023","2024","2025","2026"];
+  activeCharts.push(new Chart(document.getElementById("dashLine"), {
+    type: "line",
+    data: {
+      labels: years,
+      datasets: [
+        { label: club.name, data: years.map(y => club.area10.history[y]), borderColor: ct.primary, backgroundColor: ct.primary, borderWidth: 3, tension: 0.2, pointRadius: 5, spanGaps: false },
+        { label: `Snitt ${grp.name}`, data: years.map(y => grpHist[y]), borderColor: ct.secondary, backgroundColor: ct.secondary, borderWidth: 2, borderDash: [6,4], tension: 0.2, pointRadius: 3 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: {
+        x: { grid: { color: ct.grid }, ticks: { color: ct.text } },
+        y: { beginAtZero: true, grid: { color: ct.grid }, ticks: { color: ct.text } }
+      },
+      plugins: { legend: { labels: { color: ct.text, font: { size: 11 } } } }
+    }
+  }));
+}
+
+function renderBenchmark(main) {
+  const clubA = getSelectedClub();
+  const clubB = state.clubs.find(c => c.id === state.benchClubB && c.id !== clubA.id) || state.clubs.find(c => c.id !== clubA.id);
+  state.benchClubB = clubB.id;
+  const clubC = state.clubs.find(c => c.id === state.benchClubC && c.id !== clubA.id && c.id !== clubB.id) || null;
+  const selected = clubC ? [clubA, clubB, clubC] : [clubA, clubB];
+  const ct = CHART_THEMES[state.theme];
+
+  const diffs = MANUAL_DATA.categories.map(cat => ({
+    name: cat.name, a: clubA.categories[cat.key], b: clubB.categories[cat.key], diff: clubA.categories[cat.key] - clubB.categories[cat.key]
+  })).sort((x,y) => y.diff - x.diff);
+  const lead = diffs[0];
+  const gap = diffs[diffs.length - 1];
+  const a10Diff = clubA.area10.points2026 - clubB.area10.points2026;
+
+  main.innerHTML = `
+    <div class="space-y-6">
+      <div class="t-card rounded-2xl shadow-sm border p-5">
+        <h2 class="text-lg font-bold t-primary">Benchmarking – Klubb mot Klubb</h2>
+        <p class="text-xs t-secondary mb-4">Jämför ${clubA.name} sida vid sida med 1–2 valfria SEF-föreningar.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-3 rounded-xl border-2 border-sef-red/50 bg-sef-red/10">
+            <div class="text-[11px] font-bold uppercase text-sef-red">Klubb 1 (Primär)</div>
+            <div class="text-sm font-bold t-primary mt-1">${clubA.name} (${clubA.stars} ★)</div>
+          </div>
+          <div class="p-3 rounded-xl border t-muted">
+            <label class="text-[11px] font-bold uppercase t-secondary block">Klubb 2 (Jämförelse)</label>
+            <select id="benchSelectB" class="mt-1 w-full border rounded-lg px-2.5 py-1.5 text-sm font-medium">
+              ${state.clubs.filter(c => c.id !== clubA.id).map(c => `<option value="${c.id}" ${c.id === clubB.id ? 'selected' : ''}>${c.name} (${c.stars} ★ – Gr ${c.group})</option>`).join("")}
+            </select>
+          </div>
+          <div class="p-3 rounded-xl border t-muted">
+            <label class="text-[11px] font-bold uppercase t-secondary block">Klubb 3 (Valfri)</label>
+            <select id="benchSelectC" class="mt-1 w-full border rounded-lg px-2.5 py-1.5 text-sm font-medium">
+              <option value="">— Ingen 3:e klubb —</option>
+              ${state.clubs.filter(c => c.id !== clubA.id && c.id !== clubB.id).map(c => `<option value="${c.id}" ${clubC && c.id === clubC.id ? 'selected' : ''}>${c.name} (${c.stars} ★ – Gr ${c.group})</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase text-emerald-500">↗ Största försprång mot ${clubB.name}</div>
+          <div class="text-lg font-extrabold t-primary mt-1">${lead.name}</div>
+          <div class="text-xs t-secondary mt-0.5">${clubA.name}: <strong class="t-primary">${lead.a}%</strong> vs ${clubB.name}: <strong class="t-primary">${lead.b}%</strong> (${lead.diff >= 0 ? '+' : ''}${lead.diff} %-enh)</div>
+        </div>
+        <div class="bg-sef-red/10 border border-sef-red/30 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase text-sef-red">↘ Största gap mot ${clubB.name}</div>
+          <div class="text-lg font-extrabold t-primary mt-1">${gap.name}</div>
+          <div class="text-xs t-secondary mt-0.5">${clubA.name}: <strong class="t-primary">${gap.a}%</strong> vs ${clubB.name}: <strong class="t-primary">${gap.b}%</strong> (${gap.diff >= 0 ? '+' : ''}${gap.diff} %-enh)</div>
+        </div>
+        <div class="t-card border rounded-xl p-4">
+          <div class="text-xs font-bold uppercase t-secondary">Differens i Område 10 (2026)</div>
+          <div class="text-2xl font-extrabold mt-1 ${a10Diff >= 0 ? 'text-emerald-500' : 'text-sef-red'}">${a10Diff > 0 ? '+' : ''}${fmt(a10Diff)} p</div>
+          <div class="text-xs t-secondary mt-0.5">${clubA.name} vs ${clubB.name}</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="t-card rounded-2xl shadow-sm border p-5">
+          <h3 class="text-base font-bold t-primary mb-3">Överlappande profil – Kategori 1–9 (%)</h3>
+          <div class="h-80"><canvas id="benchRadar"></canvas></div>
+        </div>
+        <div class="t-card rounded-2xl shadow-sm border p-5">
+          <h3 class="text-base font-bold t-primary mb-3">Detaljerad kategorijämförelse (%)</h3>
+          <div class="h-80"><canvas id="benchBar"></canvas></div>
+        </div>
+      </div>
+
+      <div class="t-card rounded-2xl shadow-sm border overflow-hidden">
+        <div class="p-5 border-b t-border"><h3 class="text-base font-bold t-primary">Nyckeltal & Område 10 – Sida vid sida</h3></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="t-muted t-secondary text-xs uppercase">
+              <tr>
+                <th class="px-5 py-3">Nyckeltal</th>
+                ${selected.map((c,i) => `<th class="px-5 py-3 font-bold" style="color:${ct.compare[i]}">${c.name}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y t-border">
+              <tr><td class="px-5 py-3 t-secondary">Certifieringsnivå</td>${selected.map(c => `<td class="px-5 py-3 font-bold t-primary">${c.stars} ★ (Grupp ${c.group})</td>`).join("")}</tr>
+              <tr><td class="px-5 py-3 t-secondary">Heltidstjänster</td>${selected.map(c => `<td class="px-5 py-3 t-primary">${c.fullTimeStaff} st</td>`).join("")}</tr>
+              <tr><td class="px-5 py-3 t-secondary">Serienivå (P19 / P17 / P16)</td>${selected.map(c => `<td class="px-5 py-3 text-xs t-primary">${c.series.p19} / ${c.series.p17} / ${c.series.p16}</td>`).join("")}</tr>
+              <tr><td class="px-5 py-3 t-secondary">Elitaktiva spelare (egen)</td>${selected.map(c => `<td class="px-5 py-3 t-primary">${c.elitePlayersTotal} st (${c.elitePlayersOwn} egen)</td>`).join("")}</tr>
+              <tr class="t-muted"><td class="px-5 py-3 font-bold t-primary">Område 10 – Poäng 2026</td>${selected.map(c => `<td class="px-5 py-3 font-extrabold text-sef-red">${fmt(c.area10.points2026)} p</td>`).join("")}</tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("benchSelectB").onchange = e => { state.benchClubB = e.target.value; renderCurrentView(); };
+  document.getElementById("benchSelectC").onchange = e => { state.benchClubC = e.target.value; renderCurrentView(); };
+
+  const labels = MANUAL_DATA.categories.map(c => c.shortName);
+  activeCharts.push(new Chart(document.getElementById("benchRadar"), {
+    type: "radar",
+    data: {
+      labels,
+      datasets: selected.map((c,i) => ({
+        label: c.name, data: MANUAL_DATA.categories.map(cat => c.categories[cat.key]),
+        borderColor: ct.compare[i], backgroundColor: i === 0 ? "rgba(233,75,79,0.22)" : "rgba(154,211,226,0.08)", borderWidth: 2.5
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { r: { min: 0, max: 100, grid: { color: ct.grid }, angleLines: { color: ct.grid }, pointLabels: { color: ct.text, font: { size: 11 } }, ticks: { color: ct.text, backdropColor: "transparent", stepSize: 25 } } },
+      plugins: { legend: { labels: { color: ct.text } } }
+    }
+  }));
+
+  activeCharts.push(new Chart(document.getElementById("benchBar"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: selected.map((c,i) => ({
+        label: c.name, data: MANUAL_DATA.categories.map(cat => c.categories[cat.key]), backgroundColor: ct.compare[i], borderRadius: 3
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: {
+        x: { grid: { display: false }, ticks: { color: ct.text, font: { size: 10 } } },
+        y: { min: 0, max: 100, grid: { color: ct.grid }, ticks: { color: ct.text, callback: v => v + "%" } }
+      },
+      plugins: { legend: { labels: { color: ct.text } } }
+    }
+  }));
+}
+
+function renderGapAnalysis(main) {
+  const club = getSelectedClub();
+  const nextStars = Math.min(7, club.stars + 1);
+  const estPts = estimatePoints(club.categories, club.area10.points2026);
+  const evalNext = evaluateStar({ targetStars: nextStars, points: estPts, staff: club.fullTimeStaff, series: club.series, a10: club.area10.points2026, ruleYear: state.gapRuleYear });
+
+  const gaps = MANUAL_DATA.categories.map(cat => {
+    const score = club.categories[cat.key];
+    const gapPct = 100 - score;
+    return { ...cat, score, gapPct, potentialPoints: Math.round((gapPct/100)*cat.maxPoints) };
+  }).sort((a,b) => b.potentialPoints - a.potentialPoints);
+
+  const renderGroupBox = (title, desc, items, barCol, borderCol, titleCol) => `
+    <div class="t-card rounded-2xl shadow-sm border ${borderCol} overflow-hidden">
+      <div class="t-muted px-5 py-4 border-b t-border">
+        <div class="font-bold text-sm ${titleCol}">${title}</div>
+        <p class="text-xs t-secondary mt-0.5">${desc}</p>
+      </div>
+      <div class="p-4 space-y-3">
+        ${items.map(item => `
+          <div class="p-3.5 rounded-xl t-muted border">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm t-primary">${item.number}. ${item.name}</span>
+              <span class="text-xs font-bold text-sef-red bg-sef-red/15 px-2 py-0.5 rounded-full">+${item.potentialPoints} p kvar</span>
+            </div>
+            <div class="w-full h-2 rounded-full mt-2 overflow-hidden bg-black/15">
+              <div class="${barCol} h-full rounded-full" style="width:${item.score}%"></div>
+            </div>
+            <div class="flex justify-between text-xs t-secondary mt-1.5">
+              <span>Nuläge: ${item.score} %</span><span>Gap till 100 %: ${item.gapPct} %</span>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+
+  main.innerHTML = `
+    <div class="space-y-6">
+      <div class="t-card rounded-2xl shadow-sm border p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg font-bold t-primary">Avstånd till ${club.stars === 7 ? 'bibehållen nivå 7' : `nästa stjärnnivå (${nextStars} stjärnor)`}</h2>
+            <p class="text-xs t-secondary">Kräver både tillräcklig totalpoäng och uppfyllda specifika grundkrav enligt Certifieringsmanual 2026.</p>
+          </div>
+          <div class="inline-flex rounded-lg border t-muted p-0.5 self-start">
+            ${[2026,2027].map(yr => `<button onclick="setGapRuleYear(${yr})" class="px-3 py-1 rounded-md text-xs font-semibold transition ${state.gapRuleYear === yr ? 'bg-sef-red text-white' : 't-secondary'}">Kravbild ${yr}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${evalNext.checks.map(c => `
+            <div class="rounded-xl p-4 border ${c.ok ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-sef-red/10 border-sef-red/30'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase t-secondary">${c.label}</span>
+                <span class="text-base font-bold ${c.ok ? 'text-emerald-500' : 'text-sef-red'}">${c.ok ? '✓' : '✕'}</span>
+              </div>
+              <div class="mt-2 text-sm font-bold t-primary">Nuläge: ${c.cur}</div>
+              <div class="text-xs t-secondary mt-0.5">Krav (${nextStars} ★): ${c.req}</div>
+            </div>`).join("")}
+        </div>
+        <div class="mt-4 p-3.5 rounded-xl t-muted border text-xs t-secondary">
+          <strong class="t-primary">Rollkrav akademiledning (${nextStars} ★, ${state.gapRuleYear}):</strong> ${evalNext.roles.join(" • ")}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        ${renderGroupBox("⚡ Quick Wins (Låg insats / Snabb effekt)", "Styrning, SUP och fasta rutiner där struktur ger snabb utväxling.", gaps.filter(g => g.priorityType === "quick_win"), "bg-emerald-500", "border-emerald-500/30", "text-emerald-500")}
+        ${renderGroupBox("🎯 Strategiska lyft (Hög insats / Hög effekt)", "Bemanning, tränings- & tävlingsmiljö, spelarens vardag och Område 10.", gaps.filter(g => g.priorityType === "strategic"), "bg-sef-red", "border-sef-red/40", "text-sef-red")}
+        ${renderGroupBox("🏗 Strukturella & Externa lyft", "Faciliteter (låsta i 3-årscykel) och skolsamarbeten (läsårsbundna).", gaps.filter(g => g.priorityType === "structural"), "bg-sef-ice", "t-border", "t-primary")}
+      </div>
+
+      <div class="t-card rounded-2xl shadow-sm border overflow-hidden">
+        <div class="p-5 border-b t-border flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="text-base font-bold t-primary">Rangordnad förbättringspotential (efter kvarvarande maxpoäng)</h3>
+            <p class="text-xs t-secondary">Kombinerar procentuellt gap med kategorins faktiska vikt i manualen.</p>
+          </div>
+          <button onclick="switchTab('action')" class="px-3.5 py-2 rounded-lg bg-sef-red hover:bg-sef-redDark text-white text-xs font-bold transition">Gå till Åtgärdsplan →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="t-muted t-secondary text-xs uppercase">
+              <tr><th class="px-5 py-3">Kategori</th><th class="px-5 py-3">Manualvikt</th><th class="px-5 py-3">Nuläge</th><th class="px-5 py-3">Gap till 100 %</th><th class="px-5 py-3">Potentiell poäng</th><th class="px-5 py-3">Typ</th></tr>
+            </thead>
+            <tbody class="divide-y t-border">
+              ${gaps.map(g => `
+                <tr>
+                  <td class="px-5 py-3 font-semibold t-primary">${g.number}. ${g.name}</td>
+                  <td class="px-5 py-3 t-secondary">${g.maxPoints} p</td>
+                  <td class="px-5 py-3 font-bold t-primary">${g.score} %</td>
+                  <td class="px-5 py-3 text-sef-red font-semibold">-${g.gapPct} %</td>
+                  <td class="px-5 py-3 font-extrabold t-primary">+${g.potentialPoints} p</td>
+                  <td class="px-5 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${g.priorityType === 'quick_win' ? 'bg-emerald-500/15 text-emerald-500' : g.priorityType === 'strategic' ? 'bg-sef-red/15 text-sef-red' : 't-muted t-secondary'}">${g.priorityType === 'quick_win' ? 'Quick Win' : g.priorityType === 'strategic' ? 'Strategiskt lyft' : 'Strukturellt'}</span></td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+window.setGapRuleYear = yr => { state.gapRuleYear = yr; renderCurrentView(); };
+
+let simRadarChart = null;
+function renderSimulator(main) {
+  const club = getSelectedClub();
+  if (!state.sim || state.sim.clubId !== club.id) resetSimForClub(club);
+  const sim = state.sim;
+  const grp = getGroupInfo(club.group);
+  const grpAvgs = calcCatAvgs(state.clubs.filter(c => c.group === club.group));
+  const ct = CHART_THEMES[state.theme];
+  const seriesOpts = ["Allsvenskan","Superettan","Regional","Ej anmäld"];
+
+  main.innerHTML = `
+    <div class="space-y-6">
+      <div class="t-card rounded-2xl shadow-sm border p-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold t-primary">Interaktiv ”What-If”-simulator – ${club.name}</h2>
+            <p class="text-xs t-secondary">Dra i reglagen för att se hur profilen och manualens specifika grundkrav påverkas i realtid.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="inline-flex rounded-lg border t-muted p-0.5">
+              ${[2026,2027].map(yr => `<button onclick="setSimYear(${yr})" class="px-3 py-1.5 rounded-md text-xs font-semibold transition ${sim.ruleYear === yr ? 'bg-sef-red text-white' : 't-secondary'}">Regelverk ${yr}</button>`).join("")}
+            </div>
+            <button onclick="resetSim()" class="px-3 py-1.5 rounded-lg border t-muted t-primary hover:border-sef-red text-xs font-semibold transition">↺ Återställ</button>
+          </div>
+        </div>
+        <div id="simSummaryStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 t-card rounded-2xl shadow-sm border p-5 space-y-5">
+          <h3 class="text-base font-bold t-primary">1. Simulera Kategori 1–9 (%)</h3>
+          <div class="space-y-3">
+            ${MANUAL_DATA.categories.map(cat => `
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-semibold t-primary">${cat.number}. ${cat.name} <span class="t-secondary font-normal">(${cat.maxPoints} p)</span></span>
+                  <span id="simVal_${cat.key}" class="font-bold t-primary">${sim.categories[cat.key]} %</span>
+                </div>
+                <input type="range" min="0" max="100" value="${sim.categories[cat.key]}" oninput="updateSimCat('${cat.key}', this.value)" class="w-full cursor-pointer" />
+              </div>`).join("")}
+          </div>
+          <hr class="t-border" />
+          <div class="space-y-4">
+            <h3 class="text-base font-bold t-primary">2. Område 10, Bemanning & Serier</h3>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold t-primary">Område 10 – Elitaktiva spelare (max 2 200 p)</span>
+                <span id="simValA10" class="font-bold text-sef-red">${fmt(sim.area10)} p</span>
+              </div>
+              <input type="range" min="0" max="2200" step="10" value="${Math.min(2200, sim.area10)}" oninput="updateSimA10(this.value)" class="w-full cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold t-primary">Antal heltidstjänster (P10–19)</span>
+                <span id="simValStaff" class="font-bold text-sef-red">${sim.staff} st</span>
+              </div>
+              <input type="range" min="0.5" max="25" step="0.5" value="${sim.staff}" oninput="updateSimStaff(this.value)" class="w-full cursor-pointer" />
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${["p19","p17","p16"].map(age => `
+                <div>
+                  <label class="block text-[11px] font-bold uppercase t-secondary mb-1">${age.toUpperCase()}</label>
+                  <select onchange="updateSimSeries('${age}', this.value)" class="w-full border rounded-lg px-2 py-1.5 text-xs font-medium">
+                    ${seriesOpts.map(o => `<option value="${o}" ${sim.series[age] === o ? 'selected' : ''}>${o}</option>`).join("")}
+                  </select>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="t-card rounded-2xl shadow-sm border p-5">
+            <h3 class="text-base font-bold t-primary mb-2">Realtidsprofil mot ${grp.label}</h3>
+            <div class="h-72"><canvas id="simRadarCanvas"></canvas></div>
+          </div>
+          <div class="t-card rounded-2xl shadow-sm border p-5">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <h3 class="text-base font-bold t-primary">Specifika grundkrav (${sim.ruleYear})</h3>
+              <div class="flex items-center gap-1" id="simTargetStarsBtns">
+                ${[1,2,3,4,5,6,7].map(s => `<button onclick="setSimTargetStars(${s})" class="sim-star-btn w-8 h-8 rounded-lg text-xs font-bold transition ${sim.targetStars === s ? 'bg-sef-red text-white shadow' : 't-muted border t-secondary'}">${s}★</button>`).join("")}
+              </div>
+            </div>
+            <div id="simGatekeeperBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const labels = MANUAL_DATA.categories.map(c => c.shortName);
+  simRadarChart = new Chart(document.getElementById("simRadarCanvas"), {
+    type: "radar",
+    data: {
+      labels,
+      datasets: [
+        { label: "Nuläge 2026", data: MANUAL_DATA.categories.map(c => club.categories[c.key]), borderColor: ct.tertiary, backgroundColor: "rgba(148,163,184,0.12)", borderWidth: 1.5, borderDash: [3,3], pointRadius: 1 },
+        { label: "Simulerad profil", data: MANUAL_DATA.categories.map(c => sim.categories[c.key]), borderColor: ct.primary, backgroundColor: "rgba(233,75,79,0.28)", borderWidth: 2.5 },
+        { label: `Snitt ${grp.name}`, data: MANUAL_DATA.categories.map(c => grpAvgs[c.key]), borderColor: ct.secondary, backgroundColor: "transparent", borderWidth: 2, pointRadius: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { r: { min: 0, max: 100, grid: { color: ct.grid }, angleLines: { color: ct.grid }, pointLabels: { color: ct.text, font: { size: 11 } }, ticks: { color: ct.text, backdropColor: "transparent", stepSize: 25 } } },
+      plugins: { legend: { labels: { color: ct.text, font: { size: 11 } } } }
+    }
+  });
+  activeCharts.push(simRadarChart);
+  refreshSimDynamicParts();
+}
+
+function refreshSimDynamicParts() {
+  const club = getSelectedClub();
+  const sim = state.sim;
+  const basePts = estimatePoints(club.categories, club.area10.points2026);
+  const simPts = estimatePoints(sim.categories, sim.area10);
+  const deltaPts = simPts - basePts;
+  const achieved = calcAchievedStars({ points: simPts, staff: sim.staff, series: sim.series, a10: sim.area10, ruleYear: sim.ruleYear });
+  const curGrant = getStarCfg(club.stars).sefGrant2026;
+  const simGrant = achieved > 0 ? getStarCfg(achieved).sefGrant2026 : 100000;
+  const grantDelta = simGrant - curGrant;
+  const evalTarget = evaluateStar({ targetStars: sim.targetStars, points: simPts, staff: sim.staff, series: sim.series, a10: sim.area10, ruleYear: sim.ruleYear });
+
+  document.getElementById("simSummaryStrip").innerHTML = `
+    <div class="bg-sef-red text-white rounded-xl p-4 shadow-sm">
+      <div class="text-xs text-white/85">Simulerad indikativ poäng</div>
+      <div class="flex items-baseline gap-2 mt-1">
+        <span class="text-2xl font-extrabold">${fmt(simPts)} p</span>
+        <span class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded-full">${deltaPts >= 0 ? '+' : ''}${fmt(deltaPts)} p</span>
+      </div>
+      <div class="text-[11px] text-white/80 mt-1">Nuläge: ${fmt(basePts)} p</div>
+    </div>
+    <div class="t-muted border rounded-xl p-4">
+      <div class="text-xs t-secondary">Uppnådd stjärnnivå (inkl. grundkrav ${sim.ruleYear})</div>
+      <div class="flex items-baseline gap-2 mt-1">
+        <span class="text-2xl font-extrabold text-sef-red">${achieved} ★</span>
+        <span class="text-xs font-semibold t-secondary">(Nuläge: ${club.stars} ★)</span>
+      </div>
+      <div class="text-[11px] t-secondary mt-1">Max +2 stjärnor ökning tillåts per år.</div>
+    </div>
+    <div class="t-muted border rounded-xl p-4">
+      <div class="text-xs t-secondary">SEF NextGen-bidrag (2026 modell)</div>
+      <div class="flex items-baseline gap-2 mt-1 flex-wrap">
+        <span class="text-2xl font-extrabold t-primary">${fmt(simGrant)} kr</span>
+        ${grantDelta !== 0 ? `<span class="text-xs font-bold ${grantDelta > 0 ? 'text-emerald-500' : 'text-sef-red'}">(${grantDelta > 0 ? '+' : ''}${fmt(grantDelta)} kr)</span>` : ''}
+      </div>
+      <div class="text-[11px] t-secondary mt-1">100 000 kr + 110 000 kr/stjärna (max 5★)</div>
+    </div>
+  `;
+
+  document.getElementById("simGatekeeperBody").innerHTML = `
+    <div class="space-y-2.5">
+      ${evalTarget.checks.map(c => `
+        <div class="flex items-center justify-between p-3 rounded-xl border text-xs ${c.ok ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-sef-red/10 border-sef-red/30'}">
+          <div>
+            <div class="font-bold t-primary">${c.label}</div>
+            <div class="t-secondary mt-0.5">Krav: ${c.req} • Simulerat: <strong class="t-primary">${c.cur}</strong></div>
+          </div>
+          <span class="text-base font-bold ${c.ok ? 'text-emerald-500' : 'text-sef-red'}">${c.ok ? '✓' : '✕'}</span>
+        </div>`).join("")}
+    </div>
+    <div class="mt-4 p-3.5 rounded-xl t-muted border text-xs">
+      <div class="font-bold t-primary mb-1">Obligatoriska nyckelroller för ${sim.targetStars} ★ (${sim.ruleYear}):</div>
+      <ul class="list-disc list-inside space-y-1 t-secondary">
+        ${evalTarget.roles.map(r => `<li>${r}</li>`).join("")}
+      </ul>
+    </div>
+  `;
+
+  if (simRadarChart) {
+    simRadarChart.data.datasets[1].data = MANUAL_DATA.categories.map(c => sim.categories[c.key]);
+    simRadarChart.update("none");
+  }
+}
+
+window.updateSimCat = (key, val) => {
+  state.sim.categories[key] = Number(val);
+  const el = document.getElementById(`simVal_${key}`);
+  if (el) el.textContent = `${val} %`;
+  refreshSimDynamicParts();
+};
+window.updateSimA10 = val => {
+  state.sim.area10 = Number(val);
+  const el = document.getElementById("simValA10");
+  if (el) el.textContent = `${fmt(Number(val))} p`;
+  refreshSimDynamicParts();
+};
+window.updateSimStaff = val => {
+  state.sim.staff = Number(val);
+  const el = document.getElementById("simValStaff");
+  if (el) el.textContent = `${val} st`;
+  refreshSimDynamicParts();
+};
+window.updateSimSeries = (age, val) => { state.sim.series[age] = val; refreshSimDynamicParts(); };
+window.setSimTargetStars = s => {
+  state.sim.targetStars = s;
+  document.querySelectorAll(".sim-star-btn").forEach((b,i) => {
+    b.className = (i + 1 === s) ? "sim-star-btn w-8 h-8 rounded-lg text-xs font-bold transition bg-sef-red text-white shadow" : "sim-star-btn w-8 h-8 rounded-lg text-xs font-bold transition t-muted border t-secondary";
+  });
+  refreshSimDynamicParts();
+};
+window.setSimYear = yr => { state.sim.ruleYear = yr; renderCurrentView(); };
+window.resetSim = () => { resetSimForClub(getSelectedClub()); renderCurrentView(); };
+
+function renderActionPlan(main) {
+  const club = getSelectedClub();
+  if (!state.actionSelectedKeys.length) resetActionKeysForClub(club);
+  const grpAvgs = calcCatAvgs(state.clubs.filter(c => c.group === club.group));
+  const sorted = [...MANUAL_DATA.categories].map(cat => ({
+    ...cat, score: club.categories[cat.key], gap: 100 - club.categories[cat.key],
+    diffGrp: Number((club.categories[cat.key] - grpAvgs[cat.key]).toFixed(1))
+  })).sort((a,b) => a.score - b.score);
+
+  const active = sorted.filter(c => state.actionSelectedKeys.includes(c.key));
+
+  main.innerHTML = `
+    <div class="space-y-6">
+      <div class="t-card rounded-2xl shadow-sm border p-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold t-primary">Åtgärdsplan & Manualkoppling – ${club.name}</h2>
+            <p class="text-xs t-secondary">Klubbens 3 svagaste kategorier är förvalda. Klicka för att välja/avvälja kategorier.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="copyPlanBtn" onclick="copyActionPlan()" class="px-3.5 py-2 rounded-lg border t-muted t-primary hover:border-sef-red text-xs font-semibold transition">Kopiera plan</button>
+            <button onclick="downloadActionPlan()" class="px-3.5 py-2 rounded-lg bg-sef-red hover:bg-sef-redDark text-white text-xs font-bold transition shadow-sm">Exportera .md</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${sorted.map((cat, idx) => {
+            const on = state.actionSelectedKeys.includes(cat.key);
+            return `<button onclick="toggleActionCat('${cat.key}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${on ? 'bg-sef-red text-white border-sef-red shadow-sm' : 't-muted t-secondary hover:t-primary'}">
+              <span>${cat.number}. ${cat.shortName}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] ${on ? 'bg-white/20 text-white' : 't-card t-primary'}">${cat.score}%</span>
+              ${idx < 3 ? `<span class="text-[10px] ${on ? 'text-white/90' : 'text-sef-red'}">(Prio)</span>` : ''}
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="t-card rounded-2xl shadow-sm border overflow-hidden">
+        <div class="p-5 border-b t-border"><h3 class="text-base font-bold t-primary">Genererad åtgärdsmatris för styrelse & akademiledning</h3></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="t-muted t-secondary text-xs uppercase">
+              <tr><th class="px-5 py-3 w-44">Brist & Nuläge</th><th class="px-5 py-3">Konkret åtgärd</th><th class="px-5 py-3 w-44">Ansvarig roll</th><th class="px-5 py-3 w-32">Tidshorisont</th><th class="px-5 py-3 w-64">Risk att bevaka</th></tr>
+            </thead>
+            <tbody class="divide-y t-border align-top">
+              ${active.map(c => `
+                <tr>
+                  <td class="px-5 py-4">
+                    <div class="font-bold t-primary">${c.number}. ${c.name}</div>
+                    <div class="text-xs text-sef-red font-bold mt-0.5">${c.score} % (Gap: -${c.gap} %)</div>
+                    <div class="text-[11px] t-secondary mt-0.5">${c.diffGrp >= 0 ? '+' : ''}${c.diffGrp} % vs Gr ${club.group}</div>
+                  </td>
+                  <td class="px-5 py-4 t-primary leading-relaxed">${c.actionTemplate.action}</td>
+                  <td class="px-5 py-4 font-semibold t-primary text-xs">${c.actionTemplate.owner}</td>
+                  <td class="px-5 py-4 text-xs"><span class="inline-block px-2 py-1 rounded-md t-muted border t-primary font-medium">${c.actionTemplate.timeline}</span></td>
+                  <td class="px-5 py-4 text-xs bg-sef-red/5 t-secondary">⚠ ${c.actionTemplate.risk}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        ${active.map(cat => `
+          <div class="t-card rounded-2xl shadow-sm border p-5">
+            <div class="flex items-start justify-between gap-2 pb-3 mb-3 border-b t-border">
+              <div>
+                <h4 class="font-bold t-primary">${cat.number}. ${cat.name} – Krav ur Certifieringsmanual 2026</h4>
+                <div class="text-xs t-secondary mt-0.5">${cat.manualRefs.join(" • ")} | Max: ${cat.maxPoints} p (Fasta ${cat.fixedPoints} p / Rörliga ${cat.variablePoints} p)</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-sef-red/15 text-sef-red text-xs font-bold shrink-0">${cat.score} %</span>
+            </div>
+            <div class="space-y-2">
+              ${cat.checklist.map((txt, idx) => {
+                const cid = `${club.id}_${cat.key}_${idx}`;
+                const done = !!state.actionChecked[cid];
+                return `<label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs leading-relaxed transition ${done ? 'bg-emerald-500/10 border-emerald-500/30 t-secondary line-through' : 't-muted t-primary hover:border-sef-red/50'}">
+                  <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheckItem('${cid}')" class="mt-0.5 accent-sef-red" />
+                  <span>${txt}</span>
+                </label>`;
+              }).join("")}
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function buildActionMarkdown() {
+  const club = getSelectedClub();
+  const active = MANUAL_DATA.categories.filter(c => state.actionSelectedKeys.includes(c.key));
+  let md = `# Åtgärdsplan SEF NextGen 2026 – ${club.name} (${club.stars} stjärnor)\nAnsvarig: ${club.responsible.name} (${club.responsible.role})\n\n| Brist / Kategori | Konkret åtgärd | Ansvarig | Tidshorisont | Risk |\n|---|---|---|---|---|\n`;
+  active.forEach(c => {
+    md += `| **${c.number}. ${c.name}** (${club.categories[c.key]}%) | ${c.actionTemplate.action} | ${c.actionTemplate.owner} | ${c.actionTemplate.timeline} | ${c.actionTemplate.risk} |\n`;
+  });
+  active.forEach(c => {
+    md += `\n### Checklista: ${c.number}. ${c.name} (${c.manualRefs.join(", ")})\n`;
+    c.checklist.forEach(item => { md += `- [ ] ${item}\n`; });
+  });
+  return md;
+}
+window.toggleActionCat = key => {
+  if (state.actionSelectedKeys.includes(key)) {
+    if (state.actionSelectedKeys.length > 1) state.actionSelectedKeys = state.actionSelectedKeys.filter(k => k !== key);
+  } else { state.actionSelectedKeys.push(key); }
+  renderCurrentView();
+};
+window.toggleCheckItem = cid => { state.actionChecked[cid] = !state.actionChecked[cid]; renderCurrentView(); };
+window.copyActionPlan = () => {
+  navigator.clipboard?.writeText(buildActionMarkdown());
+  const btn = document.getElementById("copyPlanBtn");
+  if (btn) { btn.textContent = "✓ Kopierad!"; setTimeout(() => btn.textContent = "Kopiera plan", 2000); }
+};
+window.downloadActionPlan = () => {
+  const blob = new Blob([buildActionMarkdown()], { type:"text/markdown;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `atgardsplan-${getSelectedClub().id}-2026.md`;
+  a.click();
+};
+
+window.switchTab = function(tabId) {
+  state.activeTab = tabId;
+  renderHeaderUI();
+  renderCurrentView();
+};
+
+function renderCurrentView() {
+  clearCharts();
+  const main = document.getElementById("appMain");
+  if (state.activeTab === "dashboard") renderDashboard(main);
+  else if (state.activeTab === "benchmark") renderBenchmark(main);
+  else if (state.activeTab === "gap") renderGapAnalysis(main);
+  else if (state.activeTab === "simulator") renderSimulator(main);
+  else if (state.activeTab === "action") renderActionPlan(main);
+}
+
+document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.themeBtn)));
+document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+const ddBtn = document.getElementById("clubDropdownBtn");
+const ddMenu = document.getElementById("clubDropdownMenu");
+ddBtn.addEventListener("click", () => {
+  ddMenu.classList.toggle("hidden");
+  if (!ddMenu.classList.contains("hidden")) document.getElementById("clubSearchInput").focus();
+});
+document.addEventListener("click", e => {
+  if (!document.getElementById("clubDropdownContainer").contains(e.target)) ddMenu.classList.add("hidden");
+});
+document.getElementById("clubSearchInput").addEventListener("input", e => {
+  state.searchQuery = e.target.value;
+  renderClubDropdownList();
+});
+document.querySelectorAll(".grp-btn").forEach(b => b.addEventListener("click", () => {
+  state.groupFilter = b.dataset.group;
+  document.querySelectorAll(".grp-btn").forEach(x => {
+    x.className = x.dataset.group === state.groupFilter
+      ? "grp-btn flex-1 py-1 rounded-md text-[11px] font-bold bg-sef-red text-white"
+      : "grp-btn flex-1 py-1 rounded-md text-[11px] font-semibold t-card border t-secondary";
+  });
+  renderClubDropdownList();
+}));
+
+const dataModal = document.getElementById("dataModal");
+const modalStatus = document.getElementById("dataModalStatus");
+document.getElementById("openDataModalBtn").onclick = () => { modalStatus.classList.add("hidden"); dataModal.classList.remove("hidden"); };
+document.getElementById("closeDataModalBtn").onclick = () => dataModal.classList.add("hidden");
+document.getElementById("downloadJsonBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(state.clubs, null, 2)], { type:"application/json;charset=utf-8;" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "clubs.json"; a.click();
+};
+document.getElementById("resetJsonBtn").onclick = () => {
+  state.clubs = [...DEFAULT_CLUBS_DATA].sort((a,b) => a.name.localeCompare(b.name, "sv"));
+  state.isCustomData = false;
+  selectClub(state.clubs[0].id);
+  modalStatus.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30";
+  modalStatus.textContent = "Återställd till inbyggd preliminär data (ver 1).";
+};
+document.getElementById("jsonFileInput").addEventListener("change", e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!Array.isArray(parsed) || !parsed.length || !parsed[0].categories || !parsed[0].area10) {
+        throw new Error("Filen saknar rätt struktur (array med klubbar inkl. categories & area10).");
+      }
+      state.clubs = [...parsed].sort((a,b) => a.name.localeCompare(b.name, "sv"));
+      state.isCustomData = true;
+      selectClub(state.clubs[0].id);
+      modalStatus.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30";
+      modalStatus.textContent = `Klart! ${parsed.length} klubbar lästes in och alla 5 vyer uppdaterades.`;
+    } catch (err) {
+      modalStatus.className = "p-3 rounded-xl text-xs font-semibold bg-sef-red/15 text-sef-red border border-sef-red/30";
+      modalStatus.textContent = "Kunde inte läsa JSON: " + err.message;
+    }
+  };
+  r.readAsText(file);
+});
+
+resetSimForClub(getSelectedClub());
+resetActionKeysForClub(getSelectedClub());
+renderHeaderUI();
+applyTheme(state.theme);
+</script>
+</body>
+</html>
+SEF_NEXTGEN_END
+open -a "Google Chrome" "/Users/jimmyhogberg/Library/CloudStorage/Dropbox/SEF/2026/Rapporten/index.html"
